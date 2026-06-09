@@ -10,6 +10,7 @@ namespace Gazeus.DesafioMatch3.Views
         public event Action<int, int> Clicked;
 
         [SerializeField] private Button _button;
+        [SerializeField] private Image _visual;
 
         private int _x;
         private int _y;
@@ -33,6 +34,14 @@ namespace Gazeus.DesafioMatch3.Views
         {
             _x = x;
             _y = y;
+        }
+
+        public void SetVisual(Sprite sprite)
+        {
+            if (_visual == null || sprite == null)
+                return;
+
+            _visual.sprite = sprite;
         }
 
         public void SetTile(GameObject tile)

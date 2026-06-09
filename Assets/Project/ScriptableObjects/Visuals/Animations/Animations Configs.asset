@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc34d95f3e56d50479d0b53275d639ed, type: 3}
+  m_Name: Animations Configs
+  m_EditorClassIdentifier: DesafioMatch3::Gazeus.DesafioMatch3.AnimationsConfigsSO
+  _buttonClickDuration: 0.2
+  _buttonClickScale: 0.94
+  _buttonClickEase: 7
+  _buttonDenyDuration: 0.25
+  _buttonDenyShakeMagnitude: 15
+  _buttonDenyEase: 7
+  _backgroundInScale: 1
+  _backgroundInDuration: 0.25
+  _backgroundInEase: 3
+  _backgroundOutScale: 1.35
+  _backgroundOutDuration: 0.25
+  _backgroundOutEase: 3

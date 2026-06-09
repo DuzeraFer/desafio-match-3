@@ -10,8 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b5a395bf00bbfe84e8896c915a55911a, type: 3}
-  m_Name: TilePrefabRepository
+  m_Name: Tile Repository
   m_EditorClassIdentifier: 
+  _tileSpotPrefab: {fileID: -4864831497923239132, guid: 6527630aaec5689489d14bfbb482fd0f, type: 3}
   _tileTypePrefabList:
   - {fileID: 6588062894895293356, guid: a6fb14bf42a1f2d46ab2f40ba89df970, type: 3}
   - {fileID: 3289974818467498821, guid: e79087baeae77814fb7d024ccc13c2a6, type: 3}
@@ -20,3 +21,9 @@ MonoBehaviour:
   - {fileID: 8811796958392367493, guid: dbb3cd93728abaa43a394a4320380812, type: 3}
   - {fileID: 3248726331797900192, guid: 90b6f1c7b50730c47ba7294b1f2bbbd4, type: 3}
   - {fileID: 5683098699188789233, guid: 21d43d9bcb34c784aba98010c0ad6084, type: 3}
+  - {fileID: 8131021523737363015, guid: 85162691ce765084598257bc19e51104, type: 3}
+  _slotVisuals:
+  - {fileID: -305310904284219895, guid: 712e4612a16e94342bd24a7872a1148f, type: 3}
+  - {fileID: 3510555713180283406, guid: 712e4612a16e94342bd24a7872a1148f, type: 3}
+  - {fileID: 9025776924042376877, guid: 712e4612a16e94342bd24a7872a1148f, type: 3}
+  - {fileID: 2741819888526633007, guid: 712e4612a16e94342bd24a7872a1148f, type: 3}

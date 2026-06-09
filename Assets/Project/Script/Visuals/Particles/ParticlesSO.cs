@@ -1,0 +1,58 @@
+using UnityEngine;
+
+namespace Gazeus.DesafioMatch3
+{
+    [CreateAssetMenu(fileName = "Empty Particle SO", menuName = "Visual/Particles/Empty Particle SO")]
+    public class ParticlesSO : ScriptableObject
+    {
+        [SerializeField] private ParticleType _type = ParticleType.Particle;
+
+        #region Main
+        [SerializeField] private PooledParticle _pooledParticle;
+        [SerializeField] private float _duration;
+
+        [Space(5)]
+        [Header("Floating Text Settings")]
+        [SerializeField] private Vector2 _rangeX = new(-1f, 1f);
+        [SerializeField] private Vector2 _rangeY = new(1f, 2f);
+        [SerializeField, Range(0.1f, 1f)] private float _durationMoveUp = 0.5f;
+        [SerializeField, Range(0.1f, 1f)] private float _durationDisappear = 0.5f;
+        #endregion
+
+        #region Transform
+        [SerializeField] private Vector3 _position = Vector3.zero;
+        [SerializeField] private Vector3 _rotation = Vector3.zero;
+        [SerializeField] private Vector3 _scale = Vector3.zero;
+        #endregion
+
+        #region Settings
+        [SerializeField] private int _poolStartSize = 25;
+        [SerializeField] private int _poolMaxSize = 100;
+
+        [SerializeField] private bool _editableId = false;
+        [SerializeField] private string _id;
+        #endregion
+
+        #region Properties
+        public ParticleType Type => _type;
+
+        public PooledParticle PooledParticle => _pooledParticle;
+        public float Duration => _duration;
+
+        public Vector2 RangeX => _rangeX;
+        public Vector2 RangeY => _rangeY;
+        public float DurationMoveUp => _durationMoveUp;
+        public float DurationDisappear => _durationDisappear;
+
+        public Vector3 Position => _position;
+        public Vector3 Rotation => _rotation;
+        public Vector3 Scale => _scale;
+
+        public ObjectPool<PooledParticle> Pool { get; set; }
+        public int PoolStartSize => _poolStartSize;
+        public int PoolMaxSize => _poolMaxSize;
+
+        public string Id => _id;
+        #endregion
+    }
+}
