@@ -80,5 +80,105 @@ namespace Gazeus.DesafioMatch3
                     .SetEase(Configs.BackgroundOutEase);
             }
         }
+
+        public static Tween WipeAnimation(RectTransform target, Vector3 startDir, Vector3 endDir, float duration = 0.3f, Ease ease = Ease.InOutQuad, Action onComplete = null)
+        {
+            if (target == null)
+                return null;
+
+            Vector3 originalPosition = target.anchoredPosition3D;
+            Vector3 movementSize = GetScreenSize(target);
+
+            target.anchoredPosition3D = originalPosition + GetScreenOffset(startDir, movementSize);
+
+            return DOTween.To(
+                    () => target.anchoredPosition3D,
+                    position => target.anchoredPosition3D = position,
+                    originalPosition + GetScreenOffset(endDir, movementSize),
+                    duration)
+                .SetEase(ease)
+                .OnComplete(() =>
+                {
+                    onComplete?.Invoke();
+                });
+        }
+
+        public static Tween ScaleInAnimation(Transform target, float duration = 0.3f, Ease ease = Ease.OutBack, Action onComplete = null)
+        {
+            if (target == null)
+                return null;
+
+            Vector3 targetScale = target.localScale == Vector3.zero ? Vector3.one : target.localScale;
+            target.localScale = Vector3.zero;
+
+            return target.DOScale(targetScale, duration)
+                .SetEase(ease)
+                .OnComplete(() =>
+                {
+                    onComplete?.Invoke();
+                });
+        }
+
+        public static Tween ScaleOutAnimation(Transform target, float duration = 0.2f, Ease ease = Ease.InBack, Action onComplete = null)
+        {
+            if (target == null)
+                return null;
+
+            return target.DOScale(Vector3.zero, duration)
+                .SetEase(ease)
+                .OnComplete(() =>
+                {
+                    onComplete?.Invoke();
+                });
+        }
+
+        public static Tween SlotSelectionScaleIn(Transform target, Action onComplete = null)
+        {
+            if (target == null || Configs == null)
+                return null;
+
+            target.DOKill();
+            target.gameObject.SetActive(true);
+            target.localScale = Vector3.zero;
+
+            return target.DOScale(Configs.SlotSelectionMinScale, Configs.SlotSelectionScaleInDuration)
+                .SetEase(Configs.SlotSelectionScaleInEase)
+                .OnComplete(() =>
+                {
+                    onComplete?.Invoke();
+                });
+        }
+
+        public static Tween SlotSelectionScaleOut(Transform target, Action onComplete = null)
+        {
+            if (target == null || Configs == null)
+                return null;
+
+            target.DOKill();
+
+            return target.DOScale(Vector3.zero, Configs.SlotSelectionScaleOutDuration)
+                .SetEase(Configs.SlotSelectionScaleOutEase)
+                .OnComplete(() =>
+                {
+                    target.gameObject.SetActive(false);
+                    onComplete?.Invoke();
+                });
+        }
+
+        private static Vector3 GetScreenOffset(Vector3 direction, Vector3 movementSize)
+        {
+            return new Vector3(
+                direction.x * movementSize.x,
+                direction.y * movementSize.y,
+                direction.z * movementSize.z);
+        }
+
+        private static Vector3 GetScreenSize(RectTransform target)
+        {
+            Vector2 screenSize = new(Screen.width, Screen.height);
+            Vector2 targetSize = target.rect.size;
+
+            return new Vector3(screenSize.x + targetSize.x, screenSize.y + targetSize.y, 0f);
+        }
     }
 }

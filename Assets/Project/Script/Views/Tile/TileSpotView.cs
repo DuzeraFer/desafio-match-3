@@ -10,7 +10,8 @@ namespace Gazeus.DesafioMatch3.Views
         public event Action<int, int> Clicked;
 
         [SerializeField] private Button _button;
-        [SerializeField] private Image _visual;
+        [Space]
+        [SerializeField] private Transform _selectionOverlay;
 
         private int _x;
         private int _y;
@@ -19,16 +20,20 @@ namespace Gazeus.DesafioMatch3.Views
         private void Awake()
         {
             _button.onClick.AddListener(OnTileClick);
+
+            if (_selectionOverlay != null)
+                SetSelected(false, true);
+        }
+
+        private void OnDestroy()
+        {
+            if (_button != null)
+                _button.onClick.RemoveListener(OnTileClick);
+
+            if (_selectionOverlay != null)
+                _selectionOverlay.DOKill();
         }
         #endregion
-
-        public Tween AnimatedSetTile(GameObject tile)
-        {
-            tile.transform.SetParent(transform);
-            tile.transform.DOKill();
-
-            return tile.transform.DOMove(transform.position, 0.3f);
-        }
 
         public void SetPosition(int x, int y)
         {
@@ -36,18 +41,45 @@ namespace Gazeus.DesafioMatch3.Views
             _y = y;
         }
 
-        public void SetVisual(Sprite sprite)
-        {
-            if (_visual == null || sprite == null)
-                return;
-
-            _visual.sprite = sprite;
-        }
-
         public void SetTile(GameObject tile)
         {
             tile.transform.SetParent(transform, false);
             tile.transform.position = transform.position;
+        }
+
+        public Tween SetSelected(bool selected, bool immediate = false)
+        {
+            if (_selectionOverlay == null)
+                return null;
+
+            if (immediate)
+            {
+                AnimationsConfigsSO configs = UIAnimations.Configs;
+                float minScale = configs == null ? 1f : configs.SlotSelectionMinScale;
+
+                _selectionOverlay.DOKill();
+                _selectionOverlay.gameObject.SetActive(selected);
+                _selectionOverlay.localScale = selected ? Vector3.one * minScale : Vector3.zero;
+                return null;
+            }
+
+            return selected
+                ? UIAnimations.SlotSelectionScaleIn(_selectionOverlay, StartSelectionPulse)
+                : UIAnimations.SlotSelectionScaleOut(_selectionOverlay);
+        }
+
+        private void StartSelectionPulse()
+        {
+            AnimationsConfigsSO configs = UIAnimations.Configs;
+            if (_selectionOverlay == null || configs == null)
+                return;
+
+            GenericAnimations.PulseLoopMinMax(
+                _selectionOverlay,
+                configs.SlotSelectionMinScale,
+                configs.SlotSelectionMaxScale,
+                configs.SlotSelectionPulseDuration,
+                false);
         }
 
         private void OnTileClick()

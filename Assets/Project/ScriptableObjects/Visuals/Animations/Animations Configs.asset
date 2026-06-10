@@ -24,3 +24,10 @@ MonoBehaviour:
   _backgroundOutScale: 1.35
   _backgroundOutDuration: 0.25
   _backgroundOutEase: 3
+  _slotSelectionScaleInDuration: 0.18
+  _slotSelectionScaleInEase: 27
+  _slotSelectionScaleOutDuration: 0.12
+  _slotSelectionScaleOutEase: 26
+  _slotSelectionMinScale: 0.96
+  _slotSelectionMaxScale: 1.12
+  _slotSelectionPulseDuration: 0.4

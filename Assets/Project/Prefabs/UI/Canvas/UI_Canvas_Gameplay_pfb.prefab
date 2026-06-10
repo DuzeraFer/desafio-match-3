@@ -116,10 +116,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI_Screen_Gameplay_pfb
       objectReference: {fileID: 0}
-    - target: {fileID: 422809532351337308, guid: 7f9459de7779c0243a382ea80c7e3625, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3701078871448599562, guid: 7f9459de7779c0243a382ea80c7e3625, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -206,6 +202,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6870636477014057575, guid: 7f9459de7779c0243a382ea80c7e3625, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6870636477014057575, guid: 7f9459de7779c0243a382ea80c7e3625, type: 3}
+      propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6870636477014057575, guid: 7f9459de7779c0243a382ea80c7e3625, type: 3}
@@ -310,27 +310,15 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2564106958353361525, guid: 7a2020539845e3f4dac5ba15bf170e5c, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2564106958353361525, guid: 7a2020539845e3f4dac5ba15bf170e5c, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2564106958353361525, guid: 7a2020539845e3f4dac5ba15bf170e5c, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.2
-      objectReference: {fileID: 0}
     - target: {fileID: 5455147377043889058, guid: 7a2020539845e3f4dac5ba15bf170e5c, type: 3}
       propertyPath: m_Name
       value: UI_Screen_Background_pfb
       objectReference: {fileID: 0}
-    - target: {fileID: 6060693782076826070, guid: 7a2020539845e3f4dac5ba15bf170e5c, type: 3}
+    - target: {fileID: 9172053853595957127, guid: 7a2020539845e3f4dac5ba15bf170e5c, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6060693782076826070, guid: 7a2020539845e3f4dac5ba15bf170e5c, type: 3}
+    - target: {fileID: 9172053853595957127, guid: 7a2020539845e3f4dac5ba15bf170e5c, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
@@ -435,10 +423,6 @@ PrefabInstance:
     - target: {fileID: 7810485890465213855, guid: 7f16ed77787287848a380a1d62f29e4a, type: 3}
       propertyPath: m_Name
       value: UI_Screen_Menu_pfb
-      objectReference: {fileID: 0}
-    - target: {fileID: 7810485890465213855, guid: 7f16ed77787287848a380a1d62f29e4a, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -95,33 +95,39 @@ namespace Gazeus.DesafioMatch3.Controllers
 
             if (_selectedX > -1 && _selectedY > -1)
             {
-                if (Mathf.Abs(_selectedX - x) + Mathf.Abs(_selectedY - y) > 1)
+                int fromX = _selectedX;
+                int fromY = _selectedY;
+
+                ResetSelection();
+
+                if (fromX == x && fromY == y)
+                    return;
+
+                if (Mathf.Abs(fromX - x) + Mathf.Abs(fromY - y) > 1)
                 {
-                    ResetSelection();
+                    return;
                 }
-                else
+
+                _isAnimating = true;
+                _boardView.SwapTiles(fromX, fromY, x, y).onComplete += () =>
                 {
-                    _isAnimating = true;
-                    _boardView.SwapTiles(_selectedX, _selectedY, x, y).onComplete += () =>
+                    bool isValid = _gameService.IsValidMovement(fromX, fromY, x, y);
+                    if (isValid)
                     {
-                        bool isValid = _gameService.IsValidMovement(_selectedX, _selectedY, x, y);
-                        if (isValid)
-                        {
-                            List<BoardSequence> swapResult = _gameService.SwapTile(_selectedX, _selectedY, x, y);
-                            GameplayAnimations.UpdateBoardAnimation(swapResult, _boardView, 0, OnBoardMoved, () => _isAnimating = false);
-                        }
-                        else
-                        {
-                            _boardView.SwapTiles(x, y, _selectedX, _selectedY).onComplete += () => _isAnimating = false;
-                        }
-                        ResetSelection();
-                    };
-                }
+                        List<BoardSequence> swapResult = _gameService.SwapTile(fromX, fromY, x, y);
+                        GameplayAnimations.UpdateBoardAnimation(swapResult, _boardView, 0, OnBoardMoved, () => _isAnimating = false);
+                    }
+                    else
+                    {
+                        _boardView.SwapTiles(x, y, fromX, fromY).onComplete += () => _isAnimating = false;
+                    }
+                };
             }
             else
             {
                 _selectedX = x;
                 _selectedY = y;
+                _boardView.SelectTileSpot(x, y);
             }
         }
 
@@ -129,6 +135,7 @@ namespace Gazeus.DesafioMatch3.Controllers
         {
             _selectedX = -1;
             _selectedY = -1;
+            _boardView?.ClearTileSpotSelection();
         }
 
         private void OnBoardMoved(BoardSequence boardSequence)

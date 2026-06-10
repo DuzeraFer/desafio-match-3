@@ -8,10 +8,8 @@ namespace Gazeus.DesafioMatch3.ScriptableObjects
     {
         [SerializeField] private TileSpotView _tileSpotPrefab;
         [SerializeField] private GameObject[] _tileTypePrefabList;
-        [SerializeField] private Sprite[] _slotVisuals;
 
         public TileSpotView TileSpotPrefab => _tileSpotPrefab;
         public GameObject[] TileTypePrefabList => _tileTypePrefabList;
-        public Sprite[] SlotVisuals => _slotVisuals;
     }
 }

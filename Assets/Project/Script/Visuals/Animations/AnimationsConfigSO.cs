@@ -42,5 +42,24 @@ namespace Gazeus.DesafioMatch3
         public float BackgroundOutDuration => _backgroundOutDuration;
         public Ease BackgroundOutEase => _backgroundOutEase;
         #endregion
+
+        #region Tile Animations Settings
+        [Header("Slot Selection Settings")]
+        [SerializeField, Range(0, 1)] private float _slotSelectionScaleInDuration = 0.18f;
+        [SerializeField] private Ease _slotSelectionScaleInEase = Ease.OutBack;
+        [SerializeField, Range(0, 1)] private float _slotSelectionScaleOutDuration = 0.12f;
+        [SerializeField] private Ease _slotSelectionScaleOutEase = Ease.InBack;
+        [SerializeField, Range(0, 2)] private float _slotSelectionMinScale = 1.0f;
+        [SerializeField, Range(0, 2)] private float _slotSelectionMaxScale = 1.08f;
+        [SerializeField, Range(0, 2)] private float _slotSelectionPulseDuration = 0.45f;
+
+        public float SlotSelectionScaleInDuration => _slotSelectionScaleInDuration;
+        public Ease SlotSelectionScaleInEase => _slotSelectionScaleInEase;
+        public float SlotSelectionScaleOutDuration => _slotSelectionScaleOutDuration;
+        public Ease SlotSelectionScaleOutEase => _slotSelectionScaleOutEase;
+        public float SlotSelectionMinScale => _slotSelectionMinScale;
+        public float SlotSelectionMaxScale => _slotSelectionMaxScale;
+        public float SlotSelectionPulseDuration => _slotSelectionPulseDuration;
+        #endregion
     }
 }

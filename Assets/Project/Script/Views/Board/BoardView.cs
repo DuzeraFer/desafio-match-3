@@ -14,9 +14,13 @@ namespace Gazeus.DesafioMatch3.Views
 
         [SerializeField] private GridLayoutGroup _boardContainer;
         [SerializeField] private TilePrefabRepository _tilePrefabRepository;
+        [Space]
+        [SerializeField] private RectTransform _background;
+        [SerializeField] private Vector2 _backgroundExtraSize;
 
         private GameObject[][] _tiles;
         private TileSpotView[][] _tileSpots;
+        private TileSpotView _selectedTileSpot;
 
         public void CreateBoard(List<List<Tile>> board)
         {
@@ -32,6 +36,8 @@ namespace Gazeus.DesafioMatch3.Views
             _tiles = new GameObject[board.Count][];
             _tileSpots = new TileSpotView[board.Count][];
 
+            SetBackgroundSize();
+            
             for (int y = 0; y < board.Count; y++)
             {
                 int columns = board[0].Count;
@@ -44,7 +50,6 @@ namespace Gazeus.DesafioMatch3.Views
                     TileSpotView tileSpot = Instantiate(_tilePrefabRepository.TileSpotPrefab);
                     tileSpot.transform.SetParent(_boardContainer.transform, false);
                     tileSpot.SetPosition(x, y);
-                    SetTileSpotVisual(tileSpot);
                     tileSpot.Clicked += TileSpot_Clicked;
 
                     _tileSpots[y][x] = tileSpot;
@@ -64,6 +69,8 @@ namespace Gazeus.DesafioMatch3.Views
 
         public void ClearBoard()
         {
+            ClearTileSpotSelection(true);
+
             if (_tileSpots != null)
             {
                 for (int y = 0; y < _tileSpots.Length; y++)
@@ -80,12 +87,57 @@ namespace Gazeus.DesafioMatch3.Views
             {
                 for (int i = _boardContainer.transform.childCount - 1; i >= 0; i--)
                 {
-                    Destroy(_boardContainer.transform.GetChild(i).gameObject);
+                    Transform child = _boardContainer.transform.GetChild(i);
+                    
+                    if (child == _background)
+                        continue;
+
+                    Destroy(child.gameObject);
                 }
             }
 
             _tiles = null;
             _tileSpots = null;
+        }
+
+        public void SelectTileSpot(int x, int y)
+        {
+            if (!HasTileSpot(x, y))
+                return;
+
+            TileSpotView tileSpot = _tileSpots[y][x];
+            if (_selectedTileSpot == tileSpot)
+                return;
+
+            ClearTileSpotSelection();
+
+            _selectedTileSpot = tileSpot;
+            _selectedTileSpot.SetSelected(true);
+        }
+
+        private void SetBackgroundSize()
+        {
+            if (_background == null)
+                return;
+
+            Vector2 size = new(_boardContainer.cellSize.x * _boardContainer.constraintCount,
+                _boardContainer.cellSize.y * _boardContainer.constraintCount);
+            size += _backgroundExtraSize;
+
+            _background.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, size.x);
+            _background.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, size.y);
+        }
+
+        #region Animations
+        public Tween ClearTileSpotSelection(bool immediate = false)
+        {
+            if (_selectedTileSpot == null)
+                return null;
+
+            TileSpotView selectedTileSpot = _selectedTileSpot;
+            _selectedTileSpot = null;
+
+            return selectedTileSpot.SetSelected(false, immediate);
         }
 
         public Tween CreateTile(List<AddedTileInfo> addedTiles)
@@ -107,15 +159,20 @@ namespace Gazeus.DesafioMatch3.Views
         {
             return TileAnimations.SwapTilesAnimation(_tiles, _tileSpots, fromX, fromY, toX, toY);
         }
+        #endregion
 
-        private void SetTileSpotVisual(TileSpotView tileSpot)
+        #region Helpers
+        private bool HasTileSpot(int x, int y)
         {
-            if (_tilePrefabRepository.SlotVisuals == null || _tilePrefabRepository.SlotVisuals.Length == 0)
-                return;
-
-            int index = UnityEngine.Random.Range(0, _tilePrefabRepository.SlotVisuals.Length);
-            tileSpot.SetVisual(_tilePrefabRepository.SlotVisuals[index]);
+            return _tileSpots != null
+                && y >= 0
+                && y < _tileSpots.Length
+                && _tileSpots[y] != null
+                && x >= 0
+                && x < _tileSpots[y].Length
+                && _tileSpots[y][x] != null;
         }
+        #endregion
 
         #region Events
         private void TileSpot_Clicked(int x, int y)

@@ -29,7 +29,6 @@ namespace Gazeus.DesafioMatch3
         [SerializeField] private int _poolStartSize = 25;
         [SerializeField] private int _poolMaxSize = 100;
 
-        [SerializeField] private bool _editableId = false;
         [SerializeField] private string _id;
         #endregion
 

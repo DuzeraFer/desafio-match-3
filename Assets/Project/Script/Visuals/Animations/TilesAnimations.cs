@@ -50,11 +50,19 @@ namespace Gazeus.DesafioMatch3
             return sequence;
         }
 
+        public static Tween SetTileAnimation(GameObject tile, Transform parent)
+        {
+            tile.transform.SetParent(parent);
+            tile.transform.DOKill();
+
+            return tile.transform.DOMove(parent.position, 0.3f);
+        }
+
         public static Tween SwapTilesAnimation(GameObject[][] tiles, TileSpotView[][] tileSpots, int fromX, int fromY, int toX, int toY)
         {
             Sequence sequence = DOTween.Sequence();
-            sequence.Append(tileSpots[fromY][fromX].AnimatedSetTile(tiles[toY][toX]));
-            sequence.Join(tileSpots[toY][toX].AnimatedSetTile(tiles[fromY][fromX]));
+            sequence.Append(SetTileAnimation(tiles[toY][toX], tileSpots[fromY][fromX].transform));
+            sequence.Join(SetTileAnimation(tiles[fromY][fromX], tileSpots[toY][toX].transform));
 
             (tiles[toY][toX], tiles[fromY][fromX]) = (tiles[fromY][fromX], tiles[toY][toX]);
 
@@ -93,7 +101,7 @@ namespace Gazeus.DesafioMatch3
                 Vector2Int from = movedTileInfo.From;
                 Vector2Int to = movedTileInfo.To;
 
-                sequence.Join(tileSpots[to.y][to.x].AnimatedSetTile(tiles[from.y][from.x]));
+                sequence.Join(SetTileAnimation(tiles[from.y][from.x], tileSpots[to.y][to.x].transform));
 
                 tiles[to.y][to.x] = tiles[from.y][from.x];
             }
