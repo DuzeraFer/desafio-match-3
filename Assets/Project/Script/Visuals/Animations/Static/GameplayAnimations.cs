@@ -18,9 +18,14 @@ namespace Gazeus.DesafioMatch3
 
         public static void UpdateBoardAnimation(List<BoardSequence> boardSequences, BoardView boardView, int index, Action<BoardSequence> onMatch = null, Action onComplete = null)
         {
+            if (boardSequences == null || boardView == null || index < 0 || index >= boardSequences.Count)
+                return;
+
             BoardSequence boardSequence = boardSequences[index];
 
             Sequence sequence = DOTween.Sequence();
+            sequence.SetTarget(boardView);
+            sequence.SetLink(boardView.gameObject);
             sequence.Append(boardView.DestroyTiles(boardSequence.MatchedPosition));
             sequence.AppendCallback(() =>
             {

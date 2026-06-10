@@ -63,7 +63,7 @@ namespace Gazeus.DesafioMatch3.Views
 
         private void OnSettingsClicked()
         {
-            UISystem.ShowPopup("Settings");
+            _ = UISystem.ShowPopup("Settings");
         }
 
         private void ResetTextTransforms()

@@ -42,11 +42,13 @@ namespace Gazeus.DesafioMatch3
             Target.DOKill();
             Target.anchoredPosition3D = _visiblePosition;
 
-            _ = UIAnimations.WipeAnimation(Target, _showStartDirection, Vector3.zero, GameplayAnimations.Configs.WipeShowDuration,
+            Tween tween = UIAnimations.WipeAnimation(Target, _showStartDirection, Vector3.zero, GameplayAnimations.Configs.WipeShowDuration,
                 GameplayAnimations.Configs.WipeShowEase, () =>
             {
                 ucs.TrySetResult();
             }, ShowAnimationDelay);
+
+            tween?.OnKill(() => ucs.TrySetResult());
 
             await ucs.Task;
         }
@@ -61,11 +63,13 @@ namespace Gazeus.DesafioMatch3
             Target.DOKill();
             Target.anchoredPosition3D = _visiblePosition;
 
-            _ = UIAnimations.WipeAnimation(Target, Vector3.zero, _hideEndDirection, GameplayAnimations.Configs.WipeHideDuration,
+            Tween tween = UIAnimations.WipeAnimation(Target, Vector3.zero, _hideEndDirection, GameplayAnimations.Configs.WipeHideDuration,
                 GameplayAnimations.Configs.WipeHideEase, () =>
             {
                 ucs.TrySetResult();
             }, HideAnimationDelay);
+
+            tween?.OnKill(() => ucs.TrySetResult());
 
             await ucs.Task;
         }

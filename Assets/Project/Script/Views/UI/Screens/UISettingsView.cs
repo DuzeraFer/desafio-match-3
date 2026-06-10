@@ -47,7 +47,7 @@ namespace Gazeus.DesafioMatch3.Views
 
         private void OnCloseClicked()
         {
-            UISystem.HidePopup(this);
+            _ = UISystem.HidePopup(this);
         }
 
         private void OnRestartClicked()

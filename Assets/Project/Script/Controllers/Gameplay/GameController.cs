@@ -101,12 +101,12 @@ namespace Gazeus.DesafioMatch3.Controllers
 
             try
             {
-                await UISystem.HideCurrentScreenAsync();
+                await UISystem.HideCurrentScreen();
 
                 CreateGameSessionBoard();
 
                 OnGameStarted?.Invoke();
-                await UISystem.ShowScreenAsync(GameplayScreenId);
+                await UISystem.ShowScreen(GameplayScreenId);
             }
             finally
             {
@@ -201,13 +201,13 @@ namespace Gazeus.DesafioMatch3.Controllers
                 ResetSelection();
                 _isAnimating = false;
 
-                await UISystem.HideCurrentPopupAsync();
-                await UISystem.HideCurrentScreenAsync();
+                await UISystem.HideCurrentPopup();
+                await UISystem.HideCurrentScreen();
 
                 _boardView.ClearBoard();
                 OnGameFinished?.Invoke();
 
-                await UISystem.ShowScreenAsync(MenuScreenId);
+                await UISystem.ShowScreen(MenuScreenId);
             }
             finally
             {
@@ -238,8 +238,8 @@ namespace Gazeus.DesafioMatch3.Controllers
                 ResetSelection();
                 _isAnimating = false;
 
-                await UISystem.HideCurrentPopupAsync();
-                await UISystem.HideCurrentScreenAsync();
+                await UISystem.HideCurrentPopup();
+                await UISystem.HideCurrentScreen();
 
                 _boardView.ClearBoard();
                 await UniTask.Yield();
@@ -249,7 +249,7 @@ namespace Gazeus.DesafioMatch3.Controllers
                 OnGameStarted?.Invoke();
                 OnGameRestarted?.Invoke();
 
-                await UISystem.ShowScreenAsync(GameplayScreenId);
+                await UISystem.ShowScreen(GameplayScreenId);
             }
             finally
             {

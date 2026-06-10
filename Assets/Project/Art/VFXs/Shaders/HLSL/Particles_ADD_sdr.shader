@@ -62,7 +62,7 @@ Shader "Custom/Particles/Additive"
             half4 frag(Varyings IN) : SV_Target
             {
                 half4 color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv) * IN.color;
-                color.rgb *= color.a;
+                // color.rgb *= color.a;
 
                 return color;
             }

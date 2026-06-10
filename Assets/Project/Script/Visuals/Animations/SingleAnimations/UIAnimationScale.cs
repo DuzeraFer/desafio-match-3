@@ -26,30 +26,40 @@ namespace Gazeus.DesafioMatch3
 
         protected override async UniTask ShowAnimation()
         {
+            if (Target == null)
+                return;
+
             UniTaskCompletionSource ucs = new();
 
             Target.DOKill();
 
-            _ = UIAnimations.ScaleInAnimation(Target, GameplayAnimations.Configs.ScaleShowDuration,
+            Tween tween = UIAnimations.ScaleInAnimation(Target, GameplayAnimations.Configs.ScaleShowDuration,
                 GameplayAnimations.Configs.ScaleShowEase, () =>
             {
                 ucs.TrySetResult();
             }, ShowAnimationDelay);
+
+            tween?.OnKill(() => ucs.TrySetResult());
 
             await ucs.Task;
         }
 
         protected override async UniTask HideAnimation()
         {
+            if (Target == null)
+                return;
+
             UniTaskCompletionSource ucs = new();
 
             Target.DOKill();
 
-            _ = UIAnimations.ScaleOutAnimation(Target, GameplayAnimations.Configs.ScaleHideDuration,
+            Tween tween = UIAnimations.ScaleOutAnimation(Target, GameplayAnimations.Configs.ScaleHideDuration,
                 GameplayAnimations.Configs.ScaleHideEase, () =>
             {
                 ucs.TrySetResult();
             }, HideAnimationDelay);
+
+            tween?.OnKill(() => ucs.TrySetResult());
 
             await ucs.Task;
         }

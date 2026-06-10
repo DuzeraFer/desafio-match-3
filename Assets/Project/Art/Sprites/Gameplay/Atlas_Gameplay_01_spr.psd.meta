@@ -290,7 +290,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tile_White_spr
+      name: Tile_Cyan_spr
       rect:
         serializedVersion: 2
         x: 384
@@ -439,6 +439,7 @@ TextureImporter:
     nameFileIdTable:
       Tile_Blue_spr: 1064007162
       Tile_Bomb_Simple_spr: -1826583264
+      Tile_Cyan_spr: -1970649056
       Tile_Green_spr: 1665046951
       Tile_Orange_spr: 1740905088
       Tile_Overlay_Selection_spr: -1465894480
@@ -451,7 +452,6 @@ TextureImporter:
       Tile_Slot_02_spr: 435498675
       Tile_Slot_03_spr: 667740209
       Tile_Slot_04_spr: 1530329923
-      Tile_White_spr: -1970649056
       Tile_Yellow_spr: -1724226348
   mipmapLimitGroupName: 
   pSDRemoveMatte: 1

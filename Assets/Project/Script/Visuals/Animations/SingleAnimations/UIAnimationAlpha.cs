@@ -30,11 +30,13 @@ namespace Gazeus.DesafioMatch3
 
             _image.DOKill();
 
-            _ = UIAnimations.AlphaAnimation(_image, _showStartValue, _showEndValue, GameplayAnimations.Configs.AlphaShowDuration
+            Tween tween = UIAnimations.AlphaAnimation(_image, _showStartValue, _showEndValue, GameplayAnimations.Configs.AlphaShowDuration
                 , GameplayAnimations.Configs.AlphaShowEase, () =>
             {
                 ucs.TrySetResult();
             }, ShowAnimationDelay);
+
+            tween?.OnKill(() => ucs.TrySetResult());
 
             await ucs.Task;
         }
@@ -48,11 +50,13 @@ namespace Gazeus.DesafioMatch3
 
             _image.DOKill();
 
-            _ = UIAnimations.AlphaAnimation(_image, _hideStartValue, _hideEndValue, GameplayAnimations.Configs.AlphaHideDuration
+            Tween tween = UIAnimations.AlphaAnimation(_image, _hideStartValue, _hideEndValue, GameplayAnimations.Configs.AlphaHideDuration
                 , GameplayAnimations.Configs.AlphaHideEase, () =>
             {
                 ucs.TrySetResult();
             }, HideAnimationDelay);
+
+            tween?.OnKill(() => ucs.TrySetResult());
 
             await ucs.Task;
         }

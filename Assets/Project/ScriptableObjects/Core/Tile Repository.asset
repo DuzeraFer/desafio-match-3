@@ -14,16 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _tileSpotPrefab: {fileID: -4864831497923239132, guid: 6527630aaec5689489d14bfbb482fd0f, type: 3}
   _tileTypePrefabList:
-  - {fileID: 6588062894895293356, guid: a6fb14bf42a1f2d46ab2f40ba89df970, type: 3}
-  - {fileID: 3289974818467498821, guid: e79087baeae77814fb7d024ccc13c2a6, type: 3}
-  - {fileID: 4679404501436794767, guid: dc3453aa1a3bbbd46aa72555404acfd6, type: 3}
-  - {fileID: 8131021523737363015, guid: 46f0c7ed21cef764296d7c156b96da85, type: 3}
-  - {fileID: 8811796958392367493, guid: dbb3cd93728abaa43a394a4320380812, type: 3}
-  - {fileID: 3248726331797900192, guid: 90b6f1c7b50730c47ba7294b1f2bbbd4, type: 3}
-  - {fileID: 5683098699188789233, guid: 21d43d9bcb34c784aba98010c0ad6084, type: 3}
-  - {fileID: 8131021523737363015, guid: 85162691ce765084598257bc19e51104, type: 3}
-  _slotVisuals:
-  - {fileID: 781327621, guid: 712e4612a16e94342bd24a7872a1148f, type: 3}
-  - {fileID: 435498675, guid: 712e4612a16e94342bd24a7872a1148f, type: 3}
-  - {fileID: 667740209, guid: 712e4612a16e94342bd24a7872a1148f, type: 3}
-  - {fileID: 1530329923, guid: 712e4612a16e94342bd24a7872a1148f, type: 3}
+  - {fileID: 2526651773120942348, guid: dd2b9da094acb5f4b96ad0d9b2883a41, type: 3}
+  - {fileID: 2526651773120942348, guid: e8ac066e1f3061b42a029cfee64d3c79, type: 3}
+  - {fileID: 2526651773120942348, guid: 3ea75343f79ac9645a511a7c381191cd, type: 3}
+  - {fileID: 2526651773120942348, guid: f740ac1ce68823b419788678638782f1, type: 3}
+  - {fileID: 2526651773120942348, guid: f4e8cdb4e97960a43859a5a5b6ef6273, type: 3}
+  - {fileID: 2526651773120942348, guid: 99718d0d623c1094aa9f0e1cb9dbb705, type: 3}
+  - {fileID: 2526651773120942348, guid: 2e0cb4eb6cd348b41b1b3c1a1857498e, type: 3}
+  - {fileID: 2526651773120942348, guid: 9d41c6d2a0d6c4846812ac13d7dcc076, type: 3}
