@@ -159,6 +159,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 792102606735023292}
+  - component: {fileID: 476340066807092337}
+  - component: {fileID: 679689735832189448}
+  - component: {fileID: 6731447274537882202}
+  - component: {fileID: 4829143105506342172}
   m_Layer: 5
   m_Name: Root
   m_TagString: Untagged
@@ -187,6 +191,80 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &476340066807092337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5103995952992832186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b691f98d0d041e4a90fd43e93518f93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DesafioMatch3::Gazeus.DesafioMatch3.UIAnimationAlpha
+  _name: ScreenLocker
+  _parentUI: {fileID: 406941084198134123}
+  _showAnimationDelay: 0
+  _hideAnimationDelay: 0.8
+  _image: {fileID: 6157516854734882956}
+  _showStartValue: 0
+  _showEndValue: 0.5
+  _hideStartValue: 0.5
+  _hideEndValue: 0
+--- !u!114 &679689735832189448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5103995952992832186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f79e1dc612a5624c8b5567e6a7899bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DesafioMatch3::Gazeus.DesafioMatch3.UIAnimationWipe
+  _name: Content
+  _parentUI: {fileID: 406941084198134123}
+  _showAnimationDelay: 0
+  _hideAnimationDelay: 0.5
+  _target: {fileID: 4766376996770148211}
+  _showStartDirection: {x: 0, y: -1, z: 0}
+  _hideEndDirection: {x: 0, y: 1, z: 0}
+--- !u!114 &6731447274537882202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5103995952992832186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ddca2fc53158234b9fd3f7f7219a77e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DesafioMatch3::Gazeus.DesafioMatch3.UIAnimationScale
+  _name: Button Menu
+  _parentUI: {fileID: 406941084198134123}
+  _showAnimationDelay: 0.5
+  _hideAnimationDelay: 0
+  _target: {fileID: 8262657460122513896}
+--- !u!114 &4829143105506342172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5103995952992832186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ddca2fc53158234b9fd3f7f7219a77e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DesafioMatch3::Gazeus.DesafioMatch3.UIAnimationScale
+  _name: Button Restart
+  _parentUI: {fileID: 406941084198134123}
+  _showAnimationDelay: 0.5
+  _hideAnimationDelay: 0
+  _target: {fileID: 4449756388633334485}
 --- !u!1 &6690530309688562774
 GameObject:
   m_ObjectHideFlags: 0

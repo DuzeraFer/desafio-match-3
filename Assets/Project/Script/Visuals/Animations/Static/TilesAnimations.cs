@@ -52,6 +52,9 @@ namespace Gazeus.DesafioMatch3
 
         public static Tween SetTileAnimation(GameObject tile, Transform parent)
         {
+            if (tile == null || parent == null)
+                return DOVirtual.DelayedCall(0f, () => { });
+                
             tile.transform.SetParent(parent);
             tile.transform.DOKill();
 

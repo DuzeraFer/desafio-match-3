@@ -1,5 +1,7 @@
+using Cysharp.Threading.Tasks;
 using Gazeus.DesafioMatch3.Views;
 using Gazeus.DesafioMatch3.Controllers;
+using System;
 using System.Collections.Generic;
 
 namespace Gazeus.DesafioMatch3.Systems
@@ -13,15 +15,16 @@ namespace Gazeus.DesafioMatch3.Systems
 
         private static UIScreenView _currentScreen;
         private static UIScreenView _currentPopup;
+        private static bool _isTransitioning;
 
         public static GameController GameController => gameController;
 
         public static UIScreenView CurrentScreen => _currentScreen;
         public static UIScreenView CurrentPopup => _currentPopup;
 
-        public static event System.Action<UIScreenView> OnScreenChanged;
-        public static event System.Action<UIScreenView> OnPopupShown;
-        public static event System.Action<UIScreenView> OnPopupClose;
+        public static event Action<UIScreenView> OnScreenChanged;
+        public static event Action<UIScreenView> OnPopupShown;
+        public static event Action<UIScreenView> OnPopupClose;
 
 #region Initialization and Register Methods
         public static void Initialize(GameController controller)
@@ -70,98 +73,198 @@ namespace Gazeus.DesafioMatch3.Systems
 #region Public Methods
         public static void ShowScreen(string id)
         {
+            ShowScreenAsync(id).Forget();
+        }
+
+        public static async UniTask ShowScreenAsync(string id)
+        {
             if (_screens.TryGetValue(id, out var screen))
-                ShowScreen(screen);
+                await ShowScreenAsync(screen);
         }
 
         public static void ShowScreen(UIScreenView screen)
         {
+            ShowScreenAsync(screen).Forget();
+        }
+
+        public static async UniTask ShowScreenAsync(UIScreenView screen)
+        {
             if (screen == null)
                 return;
 
-            if (screen == _currentScreen)
-                return;
+            await RunTransition(async () =>
+            {
+                if (screen == _currentScreen)
+                    return;
 
-            HideCurrentScreen();
+                await HideCurrentPopupInternalAsync();
+                await HideCurrentScreenInternalAsync();
 
-            _currentScreen = screen;
+                _currentScreen = screen;
 
-            OnScreenChanged?.Invoke(screen);
-            screen.Show();
+                OnScreenChanged?.Invoke(screen);
+                await screen.ShowAsync();
+            });
         }
 
         public static void ShowPopup(string id)
         {
+            ShowPopupAsync(id).Forget();
+        }
+
+        public static async UniTask ShowPopupAsync(string id)
+        {
             if (_popups.TryGetValue(id, out var popup))
-                ShowPopup(popup);
+                await ShowPopupAsync(popup);
         }
 
         public static void ShowPopup(UIScreenView popup)
         {
+            ShowPopupAsync(popup).Forget();
+        }
+
+        public static async UniTask ShowPopupAsync(UIScreenView popup)
+        {
             if (popup == null)
                 return;
 
-            if (popup == _currentPopup)
-                return;
+            await RunTransition(async () =>
+            {
+                if (popup == _currentPopup)
+                    return;
 
-            HideCurrentPopup();
+                await HideCurrentPopupInternalAsync();
 
-            _currentPopup = popup;
+                _currentPopup = popup;
 
-            OnPopupShown?.Invoke(popup);
-            popup.Show();
+                OnPopupShown?.Invoke(popup);
+                await popup.ShowAsync();
+            });
         }
 
         public static void HidePopup(string id)
         {
+            HidePopupAsync(id).Forget();
+        }
+
+        public static async UniTask HidePopupAsync(string id)
+        {
             if (_popups.TryGetValue(id, out var popup))
-                HidePopup(popup);
+                await HidePopupAsync(popup);
         }
 
         public static void HidePopup(UIScreenView popup)
         {
+            HidePopupAsync(popup).Forget();
+        }
+
+        public static async UniTask HidePopupAsync(UIScreenView popup)
+        {
             if (popup == null)
                 return;
 
-            if (popup == _currentPopup)
-                _currentPopup = null;
-
-            OnPopupClose?.Invoke(popup);
-            popup.Hide();
+            await RunTransition(async () =>
+            {
+                await HidePopupInternalAsync(popup);
+            });
         }
 
         public static void HideScreen(string id)
         {
+            HideScreenAsync(id).Forget();
+        }
+
+        public static async UniTask HideScreenAsync(string id)
+        {
             if (_screens.TryGetValue(id, out var screen))
-                HideScreen(screen);
+                await HideScreenAsync(screen);
         }
 
         public static void HideScreen(UIScreenView screen)
         {
+            HideScreenAsync(screen).Forget();
+        }
+
+        public static async UniTask HideScreenAsync(UIScreenView screen)
+        {
             if (screen == null)
                 return;
 
-            if (_currentScreen == screen)
-                _currentScreen = null;
-
-            screen.Hide();
+            await RunTransition(async () =>
+            {
+                await HideScreenInternalAsync(screen);
+            });
         }
 
         public static void HideCurrentScreen()
         {
-            if (_currentScreen != null)
-            {
-                _currentScreen.Hide();
-                _currentScreen = null;
-            }
+            HideCurrentScreenAsync().Forget();
+        }
+
+        public static async UniTask HideCurrentScreenAsync()
+        {
+            await RunTransition(HideCurrentScreenInternalAsync);
         }
 
         public static void HideCurrentPopup()
         {
-            if (_currentPopup != null)
-            {
-                _currentPopup.Hide();
+            HideCurrentPopupAsync().Forget();
+        }
+
+        public static async UniTask HideCurrentPopupAsync()
+        {
+            await RunTransition(HideCurrentPopupInternalAsync);
+        }
+
+        private static async UniTask HideCurrentScreenInternalAsync()
+        {
+            if (_currentScreen == null)
+                return;
+
+            UIScreenView screen = _currentScreen;
+            _currentScreen = null;
+
+            await screen.HideAsync();
+        }
+
+        private static async UniTask HideCurrentPopupInternalAsync()
+        {
+            if (_currentPopup == null)
+                return;
+
+            await HidePopupInternalAsync(_currentPopup);
+        }
+
+        private static async UniTask HideScreenInternalAsync(UIScreenView screen)
+        {
+            if (_currentScreen == screen)
+                _currentScreen = null;
+
+            await screen.HideAsync();
+        }
+
+        private static async UniTask HidePopupInternalAsync(UIScreenView popup)
+        {
+            if (popup == _currentPopup)
                 _currentPopup = null;
+
+            OnPopupClose?.Invoke(popup);
+            await popup.HideAsync();
+        }
+
+        private static async UniTask RunTransition(Func<UniTask> transition)
+        {
+            await UniTask.WaitUntil(() => !_isTransitioning);
+
+            _isTransitioning = true;
+
+            try
+            {
+                await transition.Invoke();
+            }
+            finally
+            {
+                _isTransitioning = false;
             }
         }
 #endregion

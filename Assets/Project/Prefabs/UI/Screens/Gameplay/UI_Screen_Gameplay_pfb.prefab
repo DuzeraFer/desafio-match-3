@@ -104,8 +104,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 757380be30003d34c8b512bee7cb5ecd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DesafioMatch3::Gazeus.DesafioMatch3.Views.GameplayUIView
-  _canvasGroup: {fileID: 3866762161939701885}
   _screenId: Gameplay
+  _startVisible: 0
+  _isPopup: 0
+  _canvasGroup: {fileID: 3866762161939701885}
   _settingsButton: {fileID: 2442346372844061584}
   _scoreText: {fileID: 860442717932627301}
 --- !u!1 &8016259512942792079
@@ -117,6 +119,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 167228532831718722}
+  - component: {fileID: 2851177985610574494}
+  - component: {fileID: 2767536753297432254}
+  - component: {fileID: 7105487198777763646}
   m_Layer: 5
   m_Name: Root
   m_TagString: Untagged
@@ -146,6 +151,61 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2851177985610574494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8016259512942792079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f79e1dc612a5624c8b5567e6a7899bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DesafioMatch3::Gazeus.DesafioMatch3.UIAnimationWipe
+  _name: Board
+  _parentUI: {fileID: 8833018154276281631}
+  _showAnimationDelay: 0
+  _hideAnimationDelay: 0.5
+  _target: {fileID: 4782284883762478541}
+  _showStartDirection: {x: -1, y: 0, z: 0}
+  _hideEndDirection: {x: 1, y: 0, z: 0}
+--- !u!114 &2767536753297432254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8016259512942792079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f79e1dc612a5624c8b5567e6a7899bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DesafioMatch3::Gazeus.DesafioMatch3.UIAnimationWipe
+  _name: Frame Score
+  _parentUI: {fileID: 8833018154276281631}
+  _showAnimationDelay: 0.25
+  _hideAnimationDelay: 0.25
+  _target: {fileID: 1142183430488220626}
+  _showStartDirection: {x: 0, y: 1, z: 0}
+  _hideEndDirection: {x: 0, y: 1, z: 0}
+--- !u!114 &7105487198777763646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8016259512942792079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ddca2fc53158234b9fd3f7f7219a77e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DesafioMatch3::Gazeus.DesafioMatch3.UIAnimationScale
+  _name: Button Settings
+  _parentUI: {fileID: 8833018154276281631}
+  _showAnimationDelay: 0.5
+  _hideAnimationDelay: 0
+  _target: {fileID: 5815156529494197897}
 --- !u!1001 &4737446124817290990
 PrefabInstance:
   m_ObjectHideFlags: 0

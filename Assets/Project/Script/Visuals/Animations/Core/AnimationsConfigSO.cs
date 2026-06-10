@@ -41,6 +41,44 @@ namespace Gazeus.DesafioMatch3
         public float BackgroundOutScale => _backgroundOutScale;
         public float BackgroundOutDuration => _backgroundOutDuration;
         public Ease BackgroundOutEase => _backgroundOutEase;
+
+        [Header("Show and Hide Settings")]
+        [Header("Alpha")]
+        [SerializeField] private float _alphaShowDuration = 0.3f;
+        [SerializeField] private Ease _alphaShowEase = Ease.OutBack;
+        [Space]
+        [SerializeField] private float _alphaHideDuration = 0.2f;
+        [SerializeField] private Ease _alphaHideEase = Ease.InBack;
+
+        public float AlphaShowDuration => _alphaShowDuration;
+        public Ease AlphaShowEase => _alphaShowEase;
+        public float AlphaHideDuration => _alphaHideDuration;
+        public Ease AlphaHideEase => _alphaHideEase;
+
+        [Header("Scale")]
+        [SerializeField] private float _scaleShowDuration = 0.3f;
+        [SerializeField] private Ease _scaleShowEase = Ease.OutBack;
+        [Space]
+        [SerializeField] private float _scaleHideDuration = 0.2f;
+        [SerializeField] private Ease _scaleHideEase = Ease.InBack;
+
+        public float ScaleShowDuration => _scaleShowDuration;
+        public Ease ScaleShowEase => _scaleShowEase;
+        public float ScaleHideDuration => _scaleHideDuration;
+        public Ease ScaleHideEase => _scaleHideEase;
+
+        [Space]
+        [Header("Wipe")]
+        [SerializeField] private float _wipeShowDuration = 0.3f;
+        [SerializeField] private AnimationCurve _wipeShowEase = AnimationCurve.EaseInOut(0, 0, 1, 1);
+        [Space]
+        [SerializeField] private float _wipeHideDuration = 0.2f;
+        [SerializeField] private AnimationCurve _wipeHideEase = AnimationCurve.EaseInOut(0, 0, 1, 1);
+
+        public float WipeShowDuration => _wipeShowDuration;
+        public AnimationCurve WipeShowEase => _wipeShowEase;
+        public float WipeHideDuration => _wipeHideDuration;
+        public AnimationCurve WipeHideEase => _wipeHideEase;
         #endregion
 
         #region Tile Animations Settings
@@ -60,6 +98,27 @@ namespace Gazeus.DesafioMatch3
         public float SlotSelectionMinScale => _slotSelectionMinScale;
         public float SlotSelectionMaxScale => _slotSelectionMaxScale;
         public float SlotSelectionPulseDuration => _slotSelectionPulseDuration;
+        #endregion
+
+        #region Score Animations Settings
+        [Header("Score Selection Settings")]
+        [SerializeField] private ParticlesSO _textFeedbackSO;
+        [SerializeField] private Vector2 _scoreStrengthMultiplierRange = new(0.5f, 1f);
+        [SerializeField] private Vector2Int _scoreInvLerpRange = new(3, 6);
+        [Space]
+        [SerializeField] private float _scorePunchDuration;
+        [SerializeField] private Vector2 _scorePunchStrengthRange;
+        [SerializeField] private float _scoreShakeDuration;
+        [SerializeField] private Vector2 _scoreShakeStrengthRange;
+
+        public ParticlesSO TextFeedbackSO => _textFeedbackSO;
+        public Vector2 ScoreStrengthMultiplierRange => _scoreStrengthMultiplierRange;
+        public Vector2Int ScoreInvLerpRange => _scoreInvLerpRange;
+        
+        public float ScorePunchDuration => _scorePunchDuration;
+        public Vector2 ScorePunchStrengthRange => _scorePunchStrengthRange;
+        public float ScoreShakeDuration => _scoreShakeDuration;
+        public Vector2 ScoreShakeStrengthRange => _scoreShakeStrengthRange;
         #endregion
     }
 }

@@ -1,4 +1,6 @@
+using Cysharp.Threading.Tasks;
 using Gazeus.DesafioMatch3.Systems;
+using System;
 using UnityEngine;
 
 namespace Gazeus.DesafioMatch3.Views
@@ -21,6 +23,9 @@ namespace Gazeus.DesafioMatch3.Views
         public string ScreenId => _screenId;
         public bool StartVisible => _startVisible;
         public bool IsPopup => _isPopup;
+
+        public event Func<UniTask> OnShow;
+        public event Func<UniTask> OnHide;
 
         protected virtual void Start()
         {
@@ -48,11 +53,23 @@ namespace Gazeus.DesafioMatch3.Views
 
         public virtual void Show()
         {
-            SetVisible(true);
+            ShowAsync().Forget();
         }
 
         public virtual void Hide()
         {
+            HideAsync().Forget();
+        }
+
+        public virtual async UniTask ShowAsync()
+        {
+            SetVisible(true);
+            await PlayAnimationEvent(OnShow);
+        }
+
+        public virtual async UniTask HideAsync()
+        {
+            await PlayAnimationEvent(OnHide);
             SetVisible(false);
         }
 
@@ -70,6 +87,32 @@ namespace Gazeus.DesafioMatch3.Views
             _canvasGroup.alpha = isVisible ? 1.0f : 0.0f;
             _canvasGroup.interactable = isVisible;
             _canvasGroup.blocksRaycasts = isVisible;
+        }
+
+        private async UniTask PlayAnimationEvent(Func<UniTask> animationEvent)
+        {
+            if (animationEvent == null)
+                return;
+
+            Delegate[] handlers = animationEvent.GetInvocationList();
+            UniTask[] tasks = new UniTask[handlers.Length];
+
+            for (int i = 0; i < handlers.Length; i++)
+                tasks[i] = PlayAnimationHandler((Func<UniTask>)handlers[i]);
+
+            await UniTask.WhenAll(tasks);
+        }
+
+        private async UniTask PlayAnimationHandler(Func<UniTask> handler)
+        {
+            try
+            {
+                await handler.Invoke();
+            }
+            catch (Exception exception)
+            {
+                Debug.LogException(exception, this);
+            }
         }
     }
 }

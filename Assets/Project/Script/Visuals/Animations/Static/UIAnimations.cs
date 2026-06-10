@@ -1,6 +1,8 @@
 using UnityEngine;
 using DG.Tweening;
 using System;
+using UnityEngine.UI;
+using Gazeus.DesafioMatch3.Systems;
 
 namespace Gazeus.DesafioMatch3
 {
@@ -24,6 +26,7 @@ namespace Gazeus.DesafioMatch3
             }
         }
 
+        #region Animations
         public static void ButtonClickAnimation(Transform target, Action onComplete = null, bool ignoreTimeScale = false)
         {
             if (target == null)
@@ -81,13 +84,16 @@ namespace Gazeus.DesafioMatch3
             }
         }
 
-        public static Tween WipeAnimation(RectTransform target, Vector3 startDir, Vector3 endDir, float duration = 0.3f, Ease ease = Ease.InOutQuad, Action onComplete = null)
+        public static Tween WipeAnimation(RectTransform target, Vector3 startDir, Vector3 endDir, float duration = 0.3f, AnimationCurve ease = null, Action onComplete = null, float delay = 0f)
         {
             if (target == null)
                 return null;
 
             Vector3 originalPosition = target.anchoredPosition3D;
             Vector3 movementSize = GetScreenSize(target);
+
+            if (ease == null)
+                ease = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
             target.anchoredPosition3D = originalPosition + GetScreenOffset(startDir, movementSize);
 
@@ -97,13 +103,40 @@ namespace Gazeus.DesafioMatch3
                     originalPosition + GetScreenOffset(endDir, movementSize),
                     duration)
                 .SetEase(ease)
+                .SetDelay(delay)
                 .OnComplete(() =>
                 {
                     onComplete?.Invoke();
                 });
         }
 
-        public static Tween ScaleInAnimation(Transform target, float duration = 0.3f, Ease ease = Ease.OutBack, Action onComplete = null)
+        public static Tween AlphaAnimation(Image target, float startValue, float endValue, float duration = 0.3f, Ease ease = Ease.InOutQuad, Action onComplete = null, float delay = 0f)
+        {
+            if (target == null)
+                return null;
+
+            Color color = target.color;
+            color.a = startValue;
+            target.color = color;
+
+            Color endColor = color;
+            endColor.a = endValue;
+
+            return DOTween.To(
+                    () => target.color,
+                    value => target.color = value,
+                    endColor,
+                    duration)
+                .SetTarget(target)
+                .SetEase(ease)
+                .SetDelay(delay)
+                .OnComplete(() =>
+                {
+                    onComplete?.Invoke();
+                });
+        }
+
+        public static Tween ScaleInAnimation(Transform target, float duration = 0.3f, Ease ease = Ease.OutBack, Action onComplete = null, float delay = 0f)
         {
             if (target == null)
                 return null;
@@ -113,19 +146,21 @@ namespace Gazeus.DesafioMatch3
 
             return target.DOScale(targetScale, duration)
                 .SetEase(ease)
+                .SetDelay(delay)
                 .OnComplete(() =>
                 {
                     onComplete?.Invoke();
                 });
         }
 
-        public static Tween ScaleOutAnimation(Transform target, float duration = 0.2f, Ease ease = Ease.InBack, Action onComplete = null)
+        public static Tween ScaleOutAnimation(Transform target, float duration = 0.2f, Ease ease = Ease.InBack, Action onComplete = null, float delay = 0f)
         {
             if (target == null)
                 return null;
 
             return target.DOScale(Vector3.zero, duration)
                 .SetEase(ease)
+                .SetDelay(delay)
                 .OnComplete(() =>
                 {
                     onComplete?.Invoke();
@@ -165,6 +200,38 @@ namespace Gazeus.DesafioMatch3
                 });
         }
 
+        public static Tween TextPunchAnimation(Transform target, int score = 30, Action onComplete = null)
+        {
+            if (target == null)
+                return null;
+
+            target.DOKill();
+
+            float t = Mathf.InverseLerp(Configs.ScoreInvLerpRange.x, Configs.ScoreInvLerpRange.y,
+                score / UISystem.GameController.ScorePerMatch);
+            float strength = Mathf.Lerp(Configs.ScoreStrengthMultiplierRange.x, Configs.ScoreStrengthMultiplierRange.y,
+                t);
+
+            Vector3 punchStrength = Vector3.one;
+            Vector3 shakeStrength = Vector3.forward;
+
+            punchStrength *= Mathf.Lerp(Configs.ScorePunchStrengthRange.x, Configs.ScorePunchStrengthRange.y, strength);
+            shakeStrength *= Mathf.Lerp(Configs.ScoreShakeStrengthRange.x, Configs.ScoreShakeStrengthRange.y, strength);
+
+            Sequence sequence = DOTween.Sequence();
+
+            sequence.Append(target.DOPunchScale(punchStrength, Configs.ScorePunchDuration));
+            sequence.Join(target.DOShakeRotation(Configs.ScoreShakeDuration, shakeStrength));
+
+            sequence.OnComplete(() =>
+            {
+                onComplete?.Invoke();
+            });
+            return sequence;
+        }
+        #endregion
+
+        #region Helpers
         private static Vector3 GetScreenOffset(Vector3 direction, Vector3 movementSize)
         {
             return new Vector3(
@@ -181,4 +248,5 @@ namespace Gazeus.DesafioMatch3
             return new Vector3(screenSize.x + targetSize.x, screenSize.y + targetSize.y, 0f);
         }
     }
+    #endregion
 }

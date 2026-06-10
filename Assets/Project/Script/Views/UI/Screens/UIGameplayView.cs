@@ -10,9 +10,18 @@ namespace Gazeus.DesafioMatch3.Views
         [SerializeField] private UIButtonView _settingsButton;
         [SerializeField] private TextMeshProUGUI _scoreText;
 
+        private Vector3 _textInitialScale;
+        private Quaternion _textInitialRotation;
+
         protected override void OnInitialize()
         {
             BindEvents();
+
+            if (_scoreText == null)
+                return;
+
+            _textInitialScale = _scoreText.transform.localScale;
+            _textInitialRotation = _scoreText.transform.localRotation;
         }
 
         protected override void OnDestroy()
@@ -28,8 +37,6 @@ namespace Gazeus.DesafioMatch3.Views
 
             if (UISystem.GameController.Score != null)
                 UISystem.GameController.Score.OnScoreChanged += SetScore;
-
-            UISystem.GameController.OnGameStarted += () => UISystem.ShowScreen(this);
         }
 
         private void UnbindEvents()
@@ -39,8 +46,6 @@ namespace Gazeus.DesafioMatch3.Views
 
             if (UISystem.GameController.Score != null)
                 UISystem.GameController.Score.OnScoreChanged -= SetScore;
-
-            UISystem.GameController.OnGameStarted += () => UISystem.ShowScreen(this);
         }
 
         private void SetScore(int score)
@@ -48,12 +53,26 @@ namespace Gazeus.DesafioMatch3.Views
             if (_scoreText == null)
                 return;
 
+            UIAnimations.TextPunchAnimation(_scoreText.transform, score, () =>
+            {
+                ResetTextTransforms();
+            });
+
             _scoreText.text = score.ToString();
         }
 
         private void OnSettingsClicked()
         {
             UISystem.ShowPopup("Settings");
+        }
+
+        private void ResetTextTransforms()
+        {
+            if (_scoreText == null)
+                return;
+
+            _scoreText.transform.localScale = _textInitialScale;
+            _scoreText.transform.localRotation = _textInitialRotation;
         }
     }
 }

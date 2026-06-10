@@ -22,16 +22,12 @@ namespace Gazeus.DesafioMatch3.Views
         {
             if (_playButton != null)
                 _playButton.OnClick += OnPlayClicked;
-
-            UISystem.GameController.OnGameFinished += () => UISystem.ShowScreen(this);
         }
 
         private void UnbindEvents()
         {
             if (_playButton != null)
                 _playButton.OnClick -= OnPlayClicked;
-
-            UISystem.GameController.OnGameFinished -= () => UISystem.ShowScreen(this);
         }
 
         private void OnPlayClicked()

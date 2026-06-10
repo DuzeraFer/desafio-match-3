@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using Gazeus.DesafioMatch3.Core;
 using Gazeus.DesafioMatch3.Models;
 using Gazeus.DesafioMatch3.Systems;
@@ -10,6 +11,9 @@ namespace Gazeus.DesafioMatch3.Controllers
 {
     public class GameController : MonoBehaviour
     {
+        private const string GameplayScreenId = "Gameplay";
+        private const string MenuScreenId = "Menu";
+
         [SerializeField] private BoardView _boardView;
         [SerializeField] private int _boardHeight = 10;
         [SerializeField] private int _boardWidth = 10;
@@ -18,11 +22,13 @@ namespace Gazeus.DesafioMatch3.Controllers
 
         private GameService _gameService;
         private bool _isAnimating;
+        private bool _isSessionTransitioning;
         private int _selectedX = -1;
         private int _selectedY = -1;
 
         private Score _score;
         public Score Score => _score;
+        public int ScorePerMatch => _scorePerMatch;
 
         public event Action<BoardSequence> OnMatch;
 
@@ -77,12 +83,39 @@ namespace Gazeus.DesafioMatch3.Controllers
 
         public void StartGameSession()
         {
+            StartGameSessionAsync().Forget();
+        }
+
+        private async UniTask StartGameSessionAsync()
+        {
             if (_boardView == null)
             {
                 Debug.LogError($"{nameof(GameController)} needs a {nameof(BoardView)} reference.");
                 return;
             }
 
+            if (_isSessionTransitioning)
+                return;
+
+            _isSessionTransitioning = true;
+
+            try
+            {
+                await UISystem.HideCurrentScreenAsync();
+
+                CreateGameSessionBoard();
+
+                OnGameStarted?.Invoke();
+                await UISystem.ShowScreenAsync(GameplayScreenId);
+            }
+            finally
+            {
+                _isSessionTransitioning = false;
+            }
+        }
+
+        private void CreateGameSessionBoard()
+        {
             _score.ResetScore();
             _score.NotifyCurrentState();
 
@@ -91,8 +124,6 @@ namespace Gazeus.DesafioMatch3.Controllers
 
             List<List<Tile>> board = _gameService.StartGame(_boardWidth, _boardHeight);
             _boardView.CreateBoard(board);
-            
-            OnGameStarted?.Invoke();
         }
 
         private void OnTileClick(int x, int y)
@@ -155,22 +186,75 @@ namespace Gazeus.DesafioMatch3.Controllers
 
         public void FinishGameSession()
         {
-            ResetSelection();
-            _isAnimating = false;
-            _boardView.ClearBoard();
+            FinishGameSessionAsync().Forget();
+        }
 
-            OnGameFinished.Invoke();
+        private async UniTask FinishGameSessionAsync()
+        {
+            if (_isSessionTransitioning)
+                return;
+
+            _isSessionTransitioning = true;
+
+            try
+            {
+                ResetSelection();
+                _isAnimating = false;
+
+                await UISystem.HideCurrentPopupAsync();
+                await UISystem.HideCurrentScreenAsync();
+
+                _boardView.ClearBoard();
+                OnGameFinished?.Invoke();
+
+                await UISystem.ShowScreenAsync(MenuScreenId);
+            }
+            finally
+            {
+                _isSessionTransitioning = false;
+            }
         }
 
         public void RestartGameSession()
         {
-            ResetSelection();
-            _isAnimating = false;
-            _boardView.ClearBoard();
-            
-            StartGameSession();
+            RestartGameSessionAsync().Forget();
+        }
 
-            OnGameRestarted?.Invoke();
+        private async UniTask RestartGameSessionAsync()
+        {
+            if (_boardView == null)
+            {
+                Debug.LogError($"{nameof(GameController)} needs a {nameof(BoardView)} reference.");
+                return;
+            }
+
+            if (_isSessionTransitioning)
+                return;
+
+            _isSessionTransitioning = true;
+
+            try
+            {
+                ResetSelection();
+                _isAnimating = false;
+
+                await UISystem.HideCurrentPopupAsync();
+                await UISystem.HideCurrentScreenAsync();
+
+                _boardView.ClearBoard();
+                await UniTask.Yield();
+
+                CreateGameSessionBoard();
+
+                OnGameStarted?.Invoke();
+                OnGameRestarted?.Invoke();
+
+                await UISystem.ShowScreenAsync(GameplayScreenId);
+            }
+            finally
+            {
+                _isSessionTransitioning = false;
+            }
         }
 
         private void OnMatchFeedback(BoardSequence boardSequence)
@@ -178,7 +262,8 @@ namespace Gazeus.DesafioMatch3.Controllers
             int scoreValue = boardSequence.MatchedPosition.Count * _scorePerMatch;
             Vector3 matchPosition = _boardView.GetTileWorldPosition(boardSequence.MatchCenterPosition);
 
-            FeedbackFactory.SpawnFloatingText("FLOATING_TEXT_ADD_SCORE", matchPosition, $"+{scoreValue}");
+            if (GameplayAnimations.Configs.TextFeedbackSO != null)
+                FeedbackFactory.SpawnFloatingText(GameplayAnimations.Configs.TextFeedbackSO, matchPosition, $"+{scoreValue}");
         }
     }
 }

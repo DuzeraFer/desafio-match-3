@@ -24,6 +24,73 @@ MonoBehaviour:
   _backgroundOutScale: 1.35
   _backgroundOutDuration: 0.25
   _backgroundOutEase: 3
+  _alphaShowDuration: 0.4
+  _alphaShowEase: 6
+  _alphaHideDuration: 0.3
+  _alphaHideEase: 5
+  _scaleShowDuration: 0.5
+  _scaleShowEase: 27
+  _scaleHideDuration: 0.4
+  _scaleHideEase: 26
+  _wipeShowDuration: 0.5
+  _wipeShowEase:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2.3303223
+      outSlope: 2.3303223
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.042959426
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: -0.4817905
+      outSlope: -0.4817905
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.06563246
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _wipeHideDuration: 0.4
+  _wipeHideEase:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: -0.0032209184
+      outSlope: -0.0032209184
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.22175299
+    - serializedVersion: 3
+      time: 0.114055805
+      value: -0.0342822
+      inSlope: -0.08260813
+      outSlope: -0.08260813
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.057138816
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0.1791601
+      outSlope: 0.1791601
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.18784356
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   _slotSelectionScaleInDuration: 0.18
   _slotSelectionScaleInEase: 27
   _slotSelectionScaleOutDuration: 0.12
@@ -31,3 +98,10 @@ MonoBehaviour:
   _slotSelectionMinScale: 0.96
   _slotSelectionMaxScale: 1.12
   _slotSelectionPulseDuration: 0.4
+  _textFeedbackSO: {fileID: 11400000, guid: b8cecdcf416be114e85d615ddf65b42f, type: 2}
+  _scoreStrengthMultiplierRange: {x: 0.5, y: 1}
+  _scoreInvLerpRange: {x: 3, y: 6}
+  _scorePunchDuration: 0.3
+  _scorePunchStrengthRange: {x: 0.05, y: 0.25}
+  _scoreShakeDuration: 0.3
+  _scoreShakeStrengthRange: {x: 1, y: 4}

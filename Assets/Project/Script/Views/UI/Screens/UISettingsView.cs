@@ -53,13 +53,11 @@ namespace Gazeus.DesafioMatch3.Views
         private void OnRestartClicked()
         {
             UISystem.GameController.OnGameRestartRequested?.Invoke();
-            UISystem.HidePopup(this);
         }
 
         private void OnMenuClicked()
         {
             UISystem.GameController.OnGameFinishRequested?.Invoke();
-            UISystem.HidePopup(this);
         }
     }
 }
