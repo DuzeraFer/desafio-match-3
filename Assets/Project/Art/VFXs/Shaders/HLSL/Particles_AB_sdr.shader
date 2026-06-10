@@ -1,4 +1,4 @@
-Shader "Kreativitas/Particles/Alpha Blended"
+Shader "Custom/Particles/Alpha Blended"
 {
     Properties
     {

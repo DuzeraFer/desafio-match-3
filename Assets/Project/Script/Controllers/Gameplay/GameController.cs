@@ -24,6 +24,8 @@ namespace Gazeus.DesafioMatch3.Controllers
         private Score _score;
         public Score Score => _score;
 
+        public event Action<BoardSequence> OnMatch;
+
         public Action OnGameStartRequested;
         public Action OnGameFinishRequested;
         public Action OnGameRestartRequested;
@@ -60,6 +62,8 @@ namespace Gazeus.DesafioMatch3.Controllers
             OnGameStartRequested += StartGameSession;
             OnGameFinishRequested += FinishGameSession;
             OnGameRestartRequested += RestartGameSession;
+
+            OnMatch += OnMatchFeedback;
         }
 
         private void UnbindEvents()
@@ -67,6 +71,8 @@ namespace Gazeus.DesafioMatch3.Controllers
             OnGameStartRequested -= StartGameSession;
             OnGameFinishRequested -= FinishGameSession;
             OnGameRestartRequested -= RestartGameSession;
+
+            OnMatch -= OnMatchFeedback;
         }
 
         public void StartGameSession()
@@ -115,7 +121,7 @@ namespace Gazeus.DesafioMatch3.Controllers
                     if (isValid)
                     {
                         List<BoardSequence> swapResult = _gameService.SwapTile(fromX, fromY, x, y);
-                        GameplayAnimations.UpdateBoardAnimation(swapResult, _boardView, 0, OnBoardMoved, () => _isAnimating = false);
+                        GameplayAnimations.UpdateBoardAnimation(swapResult, _boardView, 0, OnMatchHappen, () => _isAnimating = false);
                     }
                     else
                     {
@@ -138,11 +144,12 @@ namespace Gazeus.DesafioMatch3.Controllers
             _boardView?.ClearTileSpotSelection();
         }
 
-        private void OnBoardMoved(BoardSequence boardSequence)
+        private void OnMatchHappen(BoardSequence boardSequence)
         {
-            if (boardSequence.MatchedPosition != null)
+            if (boardSequence.MatchedPosition != null && boardSequence.MatchedPosition.Count > 0)
             {
                 _score.AddScore(boardSequence.MatchedPosition.Count * _scorePerMatch);
+                OnMatch?.Invoke(boardSequence);
             }
         }
 
@@ -164,6 +171,14 @@ namespace Gazeus.DesafioMatch3.Controllers
             StartGameSession();
 
             OnGameRestarted?.Invoke();
+        }
+
+        private void OnMatchFeedback(BoardSequence boardSequence)
+        {
+            int scoreValue = boardSequence.MatchedPosition.Count * _scorePerMatch;
+            Vector3 matchPosition = _boardView.GetTileWorldPosition(boardSequence.MatchCenterPosition);
+
+            FeedbackFactory.SpawnFloatingText("FLOATING_TEXT_ADD_SCORE", matchPosition, $"+{scoreValue}");
         }
     }
 }

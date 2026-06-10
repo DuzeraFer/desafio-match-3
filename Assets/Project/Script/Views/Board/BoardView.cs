@@ -162,6 +162,18 @@ namespace Gazeus.DesafioMatch3.Views
         #endregion
 
         #region Helpers
+        public Vector3 GetTileWorldPosition(Vector2 boardPosition)
+        {
+            if (_tileSpots == null || _tileSpots.Length == 0 || _tileSpots[0] == null || _tileSpots[0].Length == 0 || _tileSpots[0][0] == null)
+                return transform.position;
+
+            Vector3 origin = _tileSpots[0][0].transform.position;
+            Vector3 xStep = GetTileSpotStep(Vector2Int.right, Vector3.right);
+            Vector3 yStep = GetTileSpotStep(Vector2Int.up, Vector3.down);
+
+            return origin + xStep * boardPosition.x + yStep * boardPosition.y;
+        }
+
         private bool HasTileSpot(int x, int y)
         {
             return _tileSpots != null
@@ -171,6 +183,21 @@ namespace Gazeus.DesafioMatch3.Views
                 && x >= 0
                 && x < _tileSpots[y].Length
                 && _tileSpots[y][x] != null;
+        }
+
+        private Vector3 GetTileSpotStep(Vector2Int offset, Vector3 fallbackDirection)
+        {
+            if (HasTileSpot(offset.x, offset.y))
+                return _tileSpots[offset.y][offset.x].transform.position - _tileSpots[0][0].transform.position;
+
+            Vector2 spacing = _boardContainer != null ? _boardContainer.spacing : Vector2.zero;
+            Vector2 cellSize = _boardContainer != null ? _boardContainer.cellSize : Vector2.one;
+            Vector3 fallbackStep = new(
+                fallbackDirection.x * (cellSize.x + spacing.x),
+                fallbackDirection.y * (cellSize.y + spacing.y),
+                0);
+
+            return _boardContainer != null ? _boardContainer.transform.TransformVector(fallbackStep) : fallbackStep;
         }
         #endregion
 

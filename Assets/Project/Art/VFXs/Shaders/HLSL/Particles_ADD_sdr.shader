@@ -1,4 +1,4 @@
-Shader "Kreativitas/Particles/Additive"
+Shader "Custom/Particles/Additive"
 {
     Properties
     {

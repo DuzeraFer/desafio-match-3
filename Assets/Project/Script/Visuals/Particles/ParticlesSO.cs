@@ -5,12 +5,15 @@ namespace Gazeus.DesafioMatch3
     [CreateAssetMenu(fileName = "Empty Particle SO", menuName = "Visual/Particles/Empty Particle SO")]
     public class ParticlesSO : ScriptableObject
     {
+        #region Main
+        [Header("Main Settings")]
         [SerializeField] private ParticleType _type = ParticleType.Particle;
 
-        #region Main
         [SerializeField] private PooledParticle _pooledParticle;
         [SerializeField] private float _duration;
+        #endregion
 
+        #region Floating Text
         [Space(5)]
         [Header("Floating Text Settings")]
         [SerializeField] private Vector2 _rangeX = new(-1f, 1f);
@@ -18,14 +21,18 @@ namespace Gazeus.DesafioMatch3
         [SerializeField, Range(0.1f, 1f)] private float _durationMoveUp = 0.5f;
         [SerializeField, Range(0.1f, 1f)] private float _durationDisappear = 0.5f;
         #endregion
-
+    
         #region Transform
+        [Space(5)]
+        [Header("Transform Settings")]
         [SerializeField] private Vector3 _position = Vector3.zero;
         [SerializeField] private Vector3 _rotation = Vector3.zero;
         [SerializeField] private Vector3 _scale = Vector3.zero;
         #endregion
 
         #region Settings
+        [Space(5)]
+        [Header("Settings")]
         [SerializeField] private int _poolStartSize = 25;
         [SerializeField] private int _poolMaxSize = 100;
 

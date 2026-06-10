@@ -16,12 +16,16 @@ namespace Gazeus.DesafioMatch3
             _configs = configs;
         }
 
-        public static void UpdateBoardAnimation(List<BoardSequence> boardSequences, BoardView boardView, int index, Action<BoardSequence> onSingleComplete = null, Action onComplete = null)
+        public static void UpdateBoardAnimation(List<BoardSequence> boardSequences, BoardView boardView, int index, Action<BoardSequence> onMatch = null, Action onComplete = null)
         {
             BoardSequence boardSequence = boardSequences[index];
 
             Sequence sequence = DOTween.Sequence();
             sequence.Append(boardView.DestroyTiles(boardSequence.MatchedPosition));
+            sequence.AppendCallback(() =>
+            {
+                onMatch?.Invoke(boardSequence);
+            });
             sequence.Append(boardView.MoveTiles(boardSequence.MovedTiles));
             sequence.Append(boardView.CreateTile(boardSequence.AddedTiles));
 
@@ -30,15 +34,13 @@ namespace Gazeus.DesafioMatch3
             {
                 sequence.onComplete += () =>
                 {
-                    UpdateBoardAnimation(boardSequences, boardView, index, onSingleComplete, onComplete);
-                    onSingleComplete?.Invoke(boardSequence);
+                    UpdateBoardAnimation(boardSequences, boardView, index, onMatch, onComplete);
                 };
             }
             else
             {
                 sequence.onComplete += () =>
                 {
-                    onSingleComplete?.Invoke(boardSequence);
                     onComplete?.Invoke();
                 };
             }

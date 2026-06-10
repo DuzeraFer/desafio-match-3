@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d17fc421d41bfe047bfc43ad8abe8794, type: 3}
+  m_Name: Floating Text Add Score
+  m_EditorClassIdentifier: Kreativitas.ArtToolkit::Kreativitas.ArtToolkit.ParticlesSO
+  _type: 1
+  _pooledParticle: {fileID: 1447314195516783235, guid: 81c032d31c5662942a5e407c7fd37975, type: 3}
+  _duration: 1
+  _rangeX: {x: -0.5, y: 0.5}
+  _rangeY: {x: 0, y: 0.5}
+  _durationMoveUp: 0.5
+  _durationDisappear: 0.5
+  _position: {x: 0, y: 0, z: 0}
+  _rotation: {x: 0, y: 0, z: 0}
+  _scale: {x: 0, y: 0, z: 0}
+  _poolStartSize: 5
+  _poolMaxSize: 15
+  _id: FLOATING_TEXT_ADD_SCORE
