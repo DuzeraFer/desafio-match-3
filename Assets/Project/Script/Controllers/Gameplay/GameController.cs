@@ -68,8 +68,6 @@ namespace Gazeus.DesafioMatch3.Controllers
             OnGameStartRequested += StartGameSession;
             OnGameFinishRequested += FinishGameSession;
             OnGameRestartRequested += RestartGameSession;
-
-            OnMatch += OnMatchFeedback;
         }
 
         private void UnbindEvents()
@@ -77,8 +75,6 @@ namespace Gazeus.DesafioMatch3.Controllers
             OnGameStartRequested -= StartGameSession;
             OnGameFinishRequested -= FinishGameSession;
             OnGameRestartRequested -= RestartGameSession;
-
-            OnMatch -= OnMatchFeedback;
         }
 
         public void StartGameSession()
@@ -257,13 +253,5 @@ namespace Gazeus.DesafioMatch3.Controllers
             }
         }
 
-        private void OnMatchFeedback(BoardSequence boardSequence)
-        {
-            int scoreValue = boardSequence.MatchedPosition.Count * _scorePerMatch;
-            Vector3 matchPosition = _boardView.GetTileWorldPosition(boardSequence.MatchCenterPosition);
-
-            if (GameplayAnimations.Configs.TextFeedbackSO != null)
-                FeedbackFactory.SpawnFloatingText(GameplayAnimations.Configs.TextFeedbackSO, matchPosition, $"+{scoreValue}");
-        }
     }
 }

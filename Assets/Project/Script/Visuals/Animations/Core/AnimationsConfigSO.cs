@@ -82,6 +82,38 @@ namespace Gazeus.DesafioMatch3
         #endregion
 
         #region Tile Animations Settings
+        [Header("Tile Creation Settings")]
+        [SerializeField, Range(0, 1)] private float _tileCreateStartScale = 0f;
+        [SerializeField, Range(0, 2)] private float _tileCreateEndScale = 1f;
+        [SerializeField, Range(0, 1)] private float _tileCreateScaleDuration = 0.2f;
+        [SerializeField] private AnimationCurve _tileCreateScaleEase = AnimationCurve.EaseInOut(0, 0, 1, 1);
+
+        public float TileCreateStartScale => _tileCreateStartScale;
+        public float TileCreateEndScale => _tileCreateEndScale;
+        public float TileCreateScaleDuration => _tileCreateScaleDuration;
+        public AnimationCurve TileCreateScaleEase => _tileCreateScaleEase;
+
+        [Header("Tile Movement Settings")]
+        [SerializeField, Range(0, 1)] private float _tileMoveDuration = 0.3f;
+        [SerializeField] private Ease _tileMoveEase = Ease.Unset;
+
+        public float TileMoveDuration => _tileMoveDuration;
+        public Ease TileMoveEase => _tileMoveEase;
+
+        [Header("Tile Match Settings")]
+        [SerializeField, Range(0, 1)] private float _tileMatchMergeDuration = 0.2f;
+        [SerializeField] private Ease _tileMatchMergeEase = Ease.InQuad;
+        [Space]
+        [SerializeField, Range(0, 2)] private float _tileMatchDestroyScale = 0f;
+        [SerializeField, Range(0, 1)] private float _tileMatchDestroyScaleDuration = 0.2f;
+        [SerializeField] private AnimationCurve _tileMatchDestroyScaleEase = AnimationCurve.EaseInOut(0, 0, 1, 1);
+
+        public float TileMatchMergeDuration => _tileMatchMergeDuration;
+        public Ease TileMatchMergeEase => _tileMatchMergeEase;
+        public float TileMatchDestroyScale => _tileMatchDestroyScale;
+        public float TileMatchDestroyScaleDuration => _tileMatchDestroyScaleDuration;
+        public AnimationCurve TileMatchDestroyScaleEase => _tileMatchDestroyScaleEase;
+
         [Header("Slot Selection Settings")]
         [SerializeField, Range(0, 1)] private float _slotSelectionScaleInDuration = 0.18f;
         [SerializeField] private Ease _slotSelectionScaleInEase = Ease.OutBack;

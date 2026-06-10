@@ -91,6 +91,81 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  _tileCreateStartScale: 0
+  _tileCreateEndScale: 1
+  _tileCreateScaleDuration: 0.2
+  _tileCreateScaleEase:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.7521495
+      value: 1.0015085
+      inSlope: 3.934325
+      outSlope: 3.934325
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.13744777
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: -5.3143845
+      outSlope: -5.3143845
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.107240535
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _tileMoveDuration: 0.3
+  _tileMoveEase: 4
+  _tileMatchMergeDuration: 0.2
+  _tileMatchMergeEase: 5
+  _tileMatchDestroyScale: 0
+  _tileMatchDestroyScaleDuration: 0.4
+  _tileMatchDestroyScaleEase:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: -6.2677555
+      outSlope: -6.2677555
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.0715334
+    - serializedVersion: 3
+      time: 0.33363923
+      value: 0.008179506
+      inSlope: 3.249613
+      outSlope: 3.249613
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.081333324
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0.1791601
+      outSlope: 0.1791601
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.18784356
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   _slotSelectionScaleInDuration: 0.18
   _slotSelectionScaleInEase: 27
   _slotSelectionScaleOutDuration: 0.12

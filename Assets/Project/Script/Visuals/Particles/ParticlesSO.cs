@@ -18,6 +18,7 @@ namespace Gazeus.DesafioMatch3
         [Header("Floating Text Settings")]
         [SerializeField] private Vector2 _rangeX = new(-1f, 1f);
         [SerializeField] private Vector2 _rangeY = new(1f, 2f);
+        [SerializeField, Range(0f, 90f)] private float _maxDirectionRotationZ = 25f;
         [SerializeField, Range(0.1f, 1f)] private float _durationMoveUp = 0.5f;
         [SerializeField, Range(0.1f, 1f)] private float _durationDisappear = 0.5f;
         #endregion
@@ -47,6 +48,7 @@ namespace Gazeus.DesafioMatch3
 
         public Vector2 RangeX => _rangeX;
         public Vector2 RangeY => _rangeY;
+        public float MaxDirectionRotationZ => _maxDirectionRotationZ;
         public float DurationMoveUp => _durationMoveUp;
         public float DurationDisappear => _durationDisappear;
 

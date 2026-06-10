@@ -17,7 +17,8 @@ MonoBehaviour:
   _duration: 1
   _rangeX: {x: -0.5, y: 0.5}
   _rangeY: {x: 0, y: 0.5}
-  _durationMoveUp: 0.5
+  _maxDirectionRotationZ: 15
+  _durationMoveUp: 0.25
   _durationDisappear: 0.5
   _position: {x: 0, y: 0, z: 0}
   _rotation: {x: 0, y: 0, z: 0}

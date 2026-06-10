@@ -4,6 +4,7 @@ using Gazeus.DesafioMatch3.Models;
 using Gazeus.DesafioMatch3.Views;
 using DG.Tweening;
 using UnityEngine;
+using Gazeus.DesafioMatch3.Systems;
 
 namespace Gazeus.DesafioMatch3
 {
@@ -44,8 +45,9 @@ namespace Gazeus.DesafioMatch3
 
                 tiles[position.y][position.x] = tile;
 
-                tile.transform.localScale = Vector2.zero;
-                sequence.Join(SafeScaleTween(tile, Vector3.one, 0.2f));
+                tile.transform.localScale = Vector3.one * Configs.TileCreateStartScale;
+                sequence.Join(SafeScaleTween(tile, Vector3.one * Configs.TileCreateEndScale,
+                    Configs.TileCreateScaleDuration, Configs.TileCreateScaleEase));
             }
 
             return sequence;
@@ -55,11 +57,11 @@ namespace Gazeus.DesafioMatch3
         {
             if (tile == null || parent == null)
                 return DOVirtual.DelayedCall(0f, () => { });
-                
+
             tile.transform.SetParent(parent);
             tile.transform.DOKill();
 
-            return SafeMoveTween(tile, parent.position, 0.3f);
+            return SafeMoveTween(tile, parent.position, Configs.TileMoveDuration, Configs.TileMoveEase);
         }
 
         public static Tween SwapTilesAnimation(GameObject[][] tiles, TileSpotView[][] tileSpots, int fromX, int fromY, int toX, int toY)
@@ -118,9 +120,10 @@ namespace Gazeus.DesafioMatch3
                     Transform tileTransform = tile.transform;
 
                     if (tileTransform.TryGetComponent<TileView>(out var tileView))
-                            tileView.OnTileStartMatch();
+                        tileView.OnTileStartMatch();
 
-                    Tween mergeTween = SafeMoveTween(tile, group.MergePosition, 0.2f, Ease.InQuad);
+                    Tween mergeTween = SafeMoveTween(tile, group.MergePosition, Configs.TileMatchMergeDuration,
+                        Configs.TileMatchMergeEase);
 
                     if (!hasMergeTween)
                     {
@@ -135,13 +138,20 @@ namespace Gazeus.DesafioMatch3
             }
 
             bool hasScaleTween = false;
+            sequence.AppendCallback(() =>
+            {
+                for (int groupIndex = 0; groupIndex < matchedTileGroups.Count; groupIndex++)
+                    SpawnScoreText(matchedTileGroups[groupIndex]);
+            });
+
             for (int i = 0; i < tilesToDestroy.Count; i++)
             {
                 GameObject tile = tilesToDestroy[i];
                 if (tile == null)
                     continue;
 
-                Tween scaleTween = SafeScaleTween(tile, Vector3.zero, 0.2f, Ease.InBack);
+                Tween scaleTween = SafeScaleTween(tile, Vector3.one * Configs.TileMatchDestroyScale,
+                    Configs.TileMatchDestroyScaleDuration, Configs.TileMatchDestroyScaleEase);
 
                 if (!hasScaleTween)
                 {
@@ -366,7 +376,7 @@ namespace Gazeus.DesafioMatch3
             return tween;
         }
 
-        private static Tween SafeScaleTween(GameObject tile, Vector3 endScale, float duration, Ease ease = Ease.Unset)
+        private static Tween SafeScaleTween(GameObject tile, Vector3 endScale, float duration, AnimationCurve ease)
         {
             if (tile == null)
                 return DOVirtual.DelayedCall(0f, () => { });
@@ -382,12 +392,19 @@ namespace Gazeus.DesafioMatch3
                     endScale,
                     duration)
                 .SetTarget(tileTransform)
-                .SetLink(tile);
-
-            if (ease != Ease.Unset)
-                tween.SetEase(ease);
+                .SetLink(tile)
+                .SetEase(ease);
 
             return tween;
+        }
+
+        private static void SpawnScoreText(BoardMatchSequence boardMatch)
+        {
+            int scoreValue = boardMatch.Tiles.Count * UISystem.GameController.ScorePerMatch;
+            Vector3 matchPosition = boardMatch.MergePosition;
+
+            if (GameplayAnimations.Configs.TextFeedbackSO != null)
+                FeedbackFactory.SpawnFloatingText(GameplayAnimations.Configs.TextFeedbackSO, matchPosition, $"+{scoreValue}");
         }
         #endregion
     }
