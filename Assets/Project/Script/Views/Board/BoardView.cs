@@ -57,8 +57,10 @@ namespace Gazeus.DesafioMatch3.Views
                     int tileTypeIndex = board[y][x].Type;
                     if (tileTypeIndex > -1)
                     {
-                        GameObject tilePrefab = _tilePrefabRepository.TileTypePrefabList[tileTypeIndex];
-                        GameObject tile = Instantiate(tilePrefab);
+                        GameObject tile = _tilePrefabRepository.CreateItem(tileTypeIndex);
+                        if (tile == null)
+                            continue;
+
                         tileSpot.SetTile(tile);
 
                         _tiles[y][x] = tile;
@@ -145,9 +147,14 @@ namespace Gazeus.DesafioMatch3.Views
             return TileAnimations.CreateTileAnimation(_tileSpots, addedTiles, _tiles, _tilePrefabRepository);
         }
 
-        public Tween DestroyTiles(List<Vector2Int> matchedPosition)
+        public Tween ReplaceTile(AddedTileInfo tileInfo)
         {
-            return TileAnimations.DestroyTilesAnimation(_tiles, matchedPosition);
+            return TileAnimations.ReplaceTileAnimation(_tileSpots, tileInfo, _tiles, _tilePrefabRepository);
+        }
+
+        public Tween DestroyTiles(List<Vector2Int> matchedPosition, bool mergeTiles = true)
+        {
+            return TileAnimations.DestroyTilesAnimation(_tiles, matchedPosition, mergeTiles);
         }
 
         public Tween MoveTiles(List<MovedTileInfo> movedTiles)

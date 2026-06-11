@@ -31,6 +31,7 @@ namespace Gazeus.DesafioMatch3
             {
                 onMatch?.Invoke(boardSequence);
             });
+
             sequence.Append(boardView.MoveTiles(boardSequence.MovedTiles));
             sequence.Append(boardView.CreateTile(boardSequence.AddedTiles));
 

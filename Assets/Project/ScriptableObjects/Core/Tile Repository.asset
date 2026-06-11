@@ -13,12 +13,15 @@ MonoBehaviour:
   m_Name: Tile Repository
   m_EditorClassIdentifier: 
   _tileSpotPrefab: {fileID: -4864831497923239132, guid: 6527630aaec5689489d14bfbb482fd0f, type: 3}
-  _tileTypePrefabList:
-  - {fileID: 2526651773120942348, guid: dd2b9da094acb5f4b96ad0d9b2883a41, type: 3}
-  - {fileID: 2526651773120942348, guid: e8ac066e1f3061b42a029cfee64d3c79, type: 3}
-  - {fileID: 2526651773120942348, guid: 3ea75343f79ac9645a511a7c381191cd, type: 3}
-  - {fileID: 2526651773120942348, guid: f740ac1ce68823b419788678638782f1, type: 3}
-  - {fileID: 2526651773120942348, guid: f4e8cdb4e97960a43859a5a5b6ef6273, type: 3}
-  - {fileID: 2526651773120942348, guid: 99718d0d623c1094aa9f0e1cb9dbb705, type: 3}
-  - {fileID: 2526651773120942348, guid: 2e0cb4eb6cd348b41b1b3c1a1857498e, type: 3}
-  - {fileID: 2526651773120942348, guid: 9d41c6d2a0d6c4846812ac13d7dcc076, type: 3}
+  _itemsList:
+  - {fileID: 11400000, guid: 3121fe8e70d64e228abadb98f58c8555, type: 2}
+  - {fileID: 11400000, guid: c2134e675bb743aaaa63667ee73ba118, type: 2}
+  - {fileID: 11400000, guid: 571fedc152944e08b532e4665b580eb5, type: 2}
+  - {fileID: 11400000, guid: 47eb2f45cd2f4575a871a3d4f6ef4dcb, type: 2}
+  - {fileID: 11400000, guid: ab9b0b8001e544949b76a14ec4694975, type: 2}
+  - {fileID: 11400000, guid: c2134e675bb743aaaa63667ee73ba118, type: 2}
+  - {fileID: 11400000, guid: 47eb2f45cd2f4575a871a3d4f6ef4dcb, type: 2}
+  - {fileID: 11400000, guid: 1af0f372ca3e9154d955e5cf55c9dfda, type: 2}
+  - {fileID: 11400000, guid: 780b27b3cbf44cae8b550bfa371401c9, type: 2}
+  - {fileID: 11400000, guid: 9250f3b457b045fab51b90ee7142fc4b, type: 2}
+  - {fileID: 11400000, guid: b622f4e8449d4157aab86bba3cd485fe, type: 2}

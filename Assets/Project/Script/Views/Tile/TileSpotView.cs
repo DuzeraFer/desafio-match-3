@@ -43,6 +43,9 @@ namespace Gazeus.DesafioMatch3.Views
 
         public void SetTile(GameObject tile)
         {
+            if (tile == null)
+                return;
+
             tile.transform.SetParent(transform, false);
             tile.transform.position = transform.position;
         }
