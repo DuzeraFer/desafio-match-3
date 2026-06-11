@@ -5,7 +5,9 @@ namespace Gazeus.DesafioMatch3.Views
 {
     public class ItemSimple : Item
     {
+        [Space]
         [SerializeField] private TrailObject _trail;
+        [SerializeField] private ParticleSystem _glowVfx;
 
         private int _id;
         private Color _color = Color.white;
@@ -28,6 +30,12 @@ namespace Gazeus.DesafioMatch3.Views
             _data = data;
             _id = data.ID;
             _color = data.Color;
+
+            if (_data.Sprite != null)
+            {
+                _sprite = _data.Sprite;
+                _image.sprite = _sprite;
+            }
         }
 
         public override void OnSpawn()
@@ -44,6 +52,14 @@ namespace Gazeus.DesafioMatch3.Views
         {
             if (_data != null && _data.MatchParticle != null)
                 Particles.PlayParticle(_data.MatchParticle, position: transform.position, color: _color);
+
+            if (_glowVfx != null)
+            {
+                var main = _glowVfx.main;
+                main.startColor = _color;
+
+                _glowVfx.Play();
+            }
         }
 
         private void SetTrailEnabled(bool enabled, Color color = default)

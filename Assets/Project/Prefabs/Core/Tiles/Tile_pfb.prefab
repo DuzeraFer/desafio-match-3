@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: -4864831497923239132}
   - component: {fileID: 3397252726085345414}
   m_Layer: 5
-  m_Name: Slot_pfb
+  m_Name: Tile_pfb
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

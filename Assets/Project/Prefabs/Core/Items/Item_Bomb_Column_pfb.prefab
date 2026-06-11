@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8253062065937978491}
   - component: {fileID: 6484945239255061768}
   m_Layer: 5
-  m_Name: _Tile_Parent_pfb
+  m_Name: Item_Bomb_Column_pfb
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47,12 +47,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 6588062894895293356}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b2322a9779c81849831a9906043ff1c, type: 3}
+  m_Script: {fileID: 11500000, guid: 42f69642420a9ee4494af4d004ccd97c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DesafioMatch3::Gazeus.DesafioMatch3.Views.ItemSimple
-  _id: 0
-  _color: {r: 1, g: 1, b: 1, a: 1}
-  _trail: {fileID: 1456392961646168350}
+  m_EditorClassIdentifier: DesafioMatch3::Gazeus.DesafioMatch3.Views.ItemBomb
+  _image: {fileID: 8325817495075282219}
 --- !u!1 &8606589991986173282
 GameObject:
   m_ObjectHideFlags: 0
@@ -118,7 +116,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1064007162, guid: 712e4612a16e94342bd24a7872a1148f, type: 3}
+  m_Sprite: {fileID: -921489585, guid: 712e4612a16e94342bd24a7872a1148f, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -237,17 +235,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 868dd89d73b93984aac4105e62d708d5, type: 3}
---- !u!114 &1456392961646168350 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -2389257584733424, guid: 868dd89d73b93984aac4105e62d708d5, type: 3}
-  m_PrefabInstance: {fileID: 7764671216919386638}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 959f4f5ec2ce0a64493be6758983d117, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: DesafioMatch3::Gazeus.DesafioMatch3.TrailObject
 --- !u!224 &3508887823779713885 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6589810480430926163, guid: 868dd89d73b93984aac4105e62d708d5, type: 3}

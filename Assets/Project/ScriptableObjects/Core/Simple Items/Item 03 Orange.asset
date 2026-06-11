@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e9ea203469a334684009273f379dc9, type: 3}
   m_Name: Item 03 Orange
   m_EditorClassIdentifier: 
-  _item: {fileID: 2414738077156042664, guid: 3ea75343f79ac9645a511a7c381191cd, type: 3}
+  _item: {fileID: 6484945239255061768, guid: e74d99477f6d4014b83487ef95e05a9e, type: 3}
   _id: 3
   _color: {r: 0.98823535, g: 0.73333335, b: 0.1254902, a: 1}
-  _matchParticle: {fileID: 0}
-  _spawnRule: 0
+  _sprite: {fileID: 1740905088, guid: 712e4612a16e94342bd24a7872a1148f, type: 3}
+  _matchParticle: {fileID: 11400000, guid: 346650f15f0c107448d1e3808b8b9021, type: 2}
+  _matchesToSpawn: 0

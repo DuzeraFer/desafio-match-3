@@ -9,24 +9,18 @@ namespace Gazeus.DesafioMatch3.ScriptableObjects
         [SerializeField] private Item _item;
         [SerializeField] private int _id;
         [SerializeField] private Color _color;
+        [SerializeField] private Sprite _sprite;
         [SerializeField] private ParticlesSO _matchParticle;
         [Space]
-        [SerializeField] private SpawnRule _spawnRule = SpawnRule.None;
+        [SerializeField] private int _matchesToSpawn = 0;
 
         public Item Item => _item;
         public int ID => _id;
         public Color Color => _color;
+        public Sprite Sprite => _sprite;
         public ParticlesSO MatchParticle => _matchParticle;
 
-        public bool Special => _spawnRule != SpawnRule.None;
-        public SpawnRule SpawnRule => _spawnRule;
-    }
-
-    public enum SpawnRule
-    {
-        None,
-        MatchSquare,
-        Match4X,
-        Match4Y
+        public bool Special => _matchesToSpawn >= 3;
+        public int MatchesToSpawn => _matchesToSpawn;
     }
 }

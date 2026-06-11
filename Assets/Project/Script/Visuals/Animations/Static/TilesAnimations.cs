@@ -149,12 +149,14 @@ namespace Gazeus.DesafioMatch3
 
                     Transform tileTransform = tile.transform;
 
-                    Item item = GetItem(tile);
-                    item?.OnMatch();
                     if (!mergeTiles)
                         continue;
 
-                    item?.OnMoving();
+                    Item item = GetItem(tile);
+                    if (item == null)
+                        continue;
+
+                    item.OnMoving();
 
                     Tween mergeTween = SafeMoveTween(tile, group.MergePosition, Configs.TileMatchMergeDuration,
                         Configs.TileMatchMergeEase);
@@ -175,7 +177,15 @@ namespace Gazeus.DesafioMatch3
             sequence.AppendCallback(() =>
             {
                 for (int groupIndex = 0; groupIndex < matchedTileGroups.Count; groupIndex++)
+                {
                     SpawnScoreText(matchedTileGroups[groupIndex]);
+
+                    Item item = GetItem(matchedTileGroups[groupIndex].Tiles[0]);
+                    if (item == null)
+                        return;
+
+                    item.OnMatch();
+                }
             });
 
             for (int i = 0; i < tilesToDestroy.Count; i++)

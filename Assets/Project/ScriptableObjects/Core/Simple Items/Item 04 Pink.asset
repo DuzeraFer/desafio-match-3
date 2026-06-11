@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e9ea203469a334684009273f379dc9, type: 3}
   m_Name: Item 04 Pink
   m_EditorClassIdentifier: 
-  _item: {fileID: 2414738077156042664, guid: f740ac1ce68823b419788678638782f1, type: 3}
+  _item: {fileID: 6484945239255061768, guid: e74d99477f6d4014b83487ef95e05a9e, type: 3}
   _id: 4
   _color: {r: 0.9921569, g: 0.53333336, b: 0.8862746, a: 1}
-  _matchParticle: {fileID: 0}
-  _spawnRule: 0
+  _sprite: {fileID: -425394033, guid: 712e4612a16e94342bd24a7872a1148f, type: 3}
+  _matchParticle: {fileID: 11400000, guid: 346650f15f0c107448d1e3808b8b9021, type: 2}
+  _matchesToSpawn: 0

@@ -921,6 +921,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 519420031}
+    - target: {fileID: 4841743847483698038, guid: 9ba33319d1775ea448dbb04ad8774895, type: 3}
+      propertyPath: m_PlaneDistance
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 7518512782665672189, guid: 9ba33319d1775ea448dbb04ad8774895, type: 3}
       propertyPath: m_Name
       value: CANVAS GAMEPLAY

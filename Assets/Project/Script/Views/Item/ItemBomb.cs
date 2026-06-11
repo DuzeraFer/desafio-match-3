@@ -12,7 +12,7 @@ namespace Gazeus.DesafioMatch3.Views
         public override ItemSO Data => _data;
         public override int ID => _id;
         public override Color Color => _color;
-        public SpawnRule SpawnRule => _data != null ? _data.SpawnRule : SpawnRule.None;
+        public int MatchesToSpawn => _data != null ? _data.MatchesToSpawn : 0;
 
         public override void Initialize(ItemSO data)
         {
@@ -22,6 +22,12 @@ namespace Gazeus.DesafioMatch3.Views
             _data = data;
             _id = data.ID;
             _color = data.Color;
+            
+            if (_data.Sprite != null)
+            {
+                _sprite = _data.Sprite;
+                _image.sprite = _sprite;
+            }
         }
 
         public override void OnMatch()

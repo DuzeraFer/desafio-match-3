@@ -15,5 +15,6 @@ MonoBehaviour:
   _item: {fileID: 6484945239255061768, guid: d59f061d758f461b998d483ad6ff3845, type: 3}
   _id: 103
   _color: {r: 0.9960785, g: 0.4156863, b: 0.7568628, a: 1}
+  _sprite: {fileID: -921489585, guid: 712e4612a16e94342bd24a7872a1148f, type: 3}
   _matchParticle: {fileID: 0}
-  _spawnRule: 3
+  _matchesToSpawn: 4

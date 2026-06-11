@@ -16,7 +16,8 @@ MonoBehaviour:
   particlesFolder: 
   floatingTextsFolder: 
   othersFolder: 
-  Particles: []
+  Particles:
+  - {fileID: 11400000, guid: 346650f15f0c107448d1e3808b8b9021, type: 2}
   FloatingTexts:
   - {fileID: 11400000, guid: b8cecdcf416be114e85d615ddf65b42f, type: 2}
   Others: []
