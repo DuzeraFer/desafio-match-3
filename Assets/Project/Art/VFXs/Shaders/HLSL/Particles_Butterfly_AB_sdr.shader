@@ -3,8 +3,9 @@ Shader "Custom/Particles/Butterfly AB"
     Properties
     {
         [MainTexture] _MainTex("Texture Map", 2D) = "white" {}
-        _ButterflySpeed ("Butterfly Speed", Float) = 2
-        _ButterflyStrength ("Butterfly Strength", Range(0, 1)) = 0.75
+        _MainColor ("Main Color", Color) = (1, 1, 1, 1)
+        _Frequency ("Wing Frequency", Float) = 2
+        _Amplitude ("Wing Amplitude", Range(0, 1)) = 0.75
         [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Integer) = 0
     }
 
@@ -45,9 +46,28 @@ Shader "Custom/Particles/Butterfly AB"
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _MainTex_ST;
-                half _ButterflySpeed;
-                half _ButterflyStrength;
+                half4 _MainColor;
+                half _Frequency;
+                half _Amplitude;
             CBUFFER_END
+
+            float3 RotateAboutAxisRadians(float3 In, float3 Axis, float Rotation)
+            {
+                float s, c;
+                sincos(Rotation, s, c);
+                Axis = normalize(Axis);
+                return In * c + cross(Axis, In) * s + Axis * dot(Axis, In) * (1 - c);
+            }
+
+            float3 VertexRotateOffset(float3 Position, float mask)
+            {
+                float time = _Time.y * _Frequency;
+
+                float radian = _Amplitude * sin(time);
+                radian *= mask;
+
+                return RotateAboutAxisRadians(Position, float3(0, 1, 0), radian);
+            }
 
             Varyings vert(Attributes IN)
             {
@@ -55,11 +75,8 @@ Shader "Custom/Particles/Butterfly AB"
 
                 float3 positionOS = IN.positionOS.xyz;
                 float centeredUV = IN.uv.x - 0.5;
-                float wingAmount = abs(centeredUV * 2.0);
-                float wingOpen = 0.5 + 0.5 * cos(_Time.y * _ButterflySpeed * 6.2831853);
-                float wingFold = (1.0 - wingOpen) * saturate(_ButterflyStrength * 0.1) * wingAmount;
 
-                positionOS.x *= 1.0 - wingFold;
+                positionOS.xyz = VertexRotateOffset(positionOS.xyz, centeredUV);
                 
                 OUT.positionHCS = TransformObjectToHClip(positionOS);
                 OUT.uv = TRANSFORM_TEX(IN.uv, _MainTex);
@@ -68,11 +85,25 @@ Shader "Custom/Particles/Butterfly AB"
                 return OUT;
             }
 
+            half3 OverlayColor(half3 Albedo, half3 BaseColor)
+            {
+                float luminance = dot(Albedo.rgb, float3(0.2126, 0.7152, 0.0722));
+
+                float3 shadowColor = lerp(Albedo * BaseColor, BaseColor.rgb, luminance);
+                float3 brightColor = lerp(BaseColor.rgb, 1 - 2 * (1 - Albedo.rgb) * (1 - BaseColor.rgb), luminance * 2 - 1);
+                float3 overlayColor = lerp(shadowColor, brightColor, luminance);
+
+                return overlayColor.rgb;
+            }
+
             half4 frag(Varyings IN) : SV_Target
             {
-                half4 color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv) * IN.color;
+                half4 albedo = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
 
-                return color;
+                half3 color = OverlayColor(albedo.rgb, _MainColor.rgb * IN.color.rgb);
+                half alpha = albedo.a * _MainColor.a * IN.color.a;
+
+                return half4(color, alpha);
             }
             ENDHLSL
         }

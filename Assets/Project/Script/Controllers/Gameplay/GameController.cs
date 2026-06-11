@@ -118,7 +118,7 @@ namespace Gazeus.DesafioMatch3.Controllers
             ResetSelection();
             _isAnimating = false;
 
-            List<List<Tile>> board = _gameService.StartGame(_boardWidth, _boardHeight);
+            List<List<Tile>> board = _gameService.StartGame(_boardWidth, _boardHeight, _boardView.TilePrefabRepository?.ItemsList);
             _boardView.CreateBoard(board);
         }
 

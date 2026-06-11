@@ -83,6 +83,18 @@ namespace Gazeus.DesafioMatch3
                 Configs.TileCreateScaleDuration, Configs.TileCreateScaleEase);
         }
 
+        public static Tween ReplaceTilesAnimation(TileSpotView[][] tileSpots, List<AddedTileInfo> tileInfos, GameObject[][] tiles, TilePrefabRepository tilePrefabRepository)
+        {
+            if (tileInfos == null || tileInfos.Count == 0)
+                return DOVirtual.DelayedCall(0f, () => { });
+
+            Sequence sequence = DOTween.Sequence();
+            for (int i = 0; i < tileInfos.Count; i++)
+                sequence.Join(ReplaceTileAnimation(tileSpots, tileInfos[i], tiles, tilePrefabRepository));
+
+            return sequence;
+        }
+
         public static Tween SetTileAnimation(GameObject tile, Transform parent)
         {
             if (tile == null || parent == null)
@@ -105,7 +117,7 @@ namespace Gazeus.DesafioMatch3
             return sequence;
         }
 
-        public static Tween DestroyTilesAnimation(GameObject[][] tiles, List<Vector2Int> matchedPosition, bool mergeTiles = true)
+        public static Tween DestroyTilesAnimation(GameObject[][] tiles, List<Vector2Int> matchedPosition, List<AddedTileInfo> specialTiles = null, bool mergeTiles = true)
         {
             if (tiles == null || matchedPosition == null || matchedPosition.Count == 0)
                 return DOVirtual.DelayedCall(0f, () => { });
@@ -126,6 +138,8 @@ namespace Gazeus.DesafioMatch3
                         continue;
 
                     Vector2Int position = group.Positions[i];
+                    if (IsSpecialTilePosition(specialTiles, position))
+                        continue;
 
                     tile.transform.DOKill();
                     tilesToDestroy.Add(tile);
@@ -147,9 +161,9 @@ namespace Gazeus.DesafioMatch3
                     if (tile == null)
                         continue;
 
-                    Transform tileTransform = tile.transform;
+                    Vector2Int position = group.Positions[i];
 
-                    if (!mergeTiles)
+                    if (!mergeTiles || IsSpecialTilePosition(specialTiles, position))
                         continue;
 
                     Item item = GetItem(tile);
@@ -409,6 +423,20 @@ namespace Gazeus.DesafioMatch3
                 && position.x >= 0
                 && position.x < tileSpots[position.y].Length
                 && tileSpots[position.y][position.x] != null;
+        }
+
+        private static bool IsSpecialTilePosition(List<AddedTileInfo> specialTiles, Vector2Int position)
+        {
+            if (specialTiles == null)
+                return false;
+
+            for (int i = 0; i < specialTiles.Count; i++)
+            {
+                if (specialTiles[i].Position == position)
+                    return true;
+            }
+
+            return false;
         }
 
         private static Tween SafeMoveTween(GameObject tile, Vector3 endPosition, float duration, Ease ease = Ease.Unset)

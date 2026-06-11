@@ -22,6 +22,8 @@ namespace Gazeus.DesafioMatch3.Views
         private TileSpotView[][] _tileSpots;
         private TileSpotView _selectedTileSpot;
 
+        public TilePrefabRepository TilePrefabRepository => _tilePrefabRepository;
+
         public void CreateBoard(List<List<Tile>> board)
         {
             if (board == null || board.Count == 0 || board[0].Count == 0)
@@ -152,9 +154,9 @@ namespace Gazeus.DesafioMatch3.Views
             return TileAnimations.ReplaceTileAnimation(_tileSpots, tileInfo, _tiles, _tilePrefabRepository);
         }
 
-        public Tween DestroyTiles(List<Vector2Int> matchedPosition, bool mergeTiles = true)
+        public Tween DestroyTiles(List<Vector2Int> matchedPosition, List<AddedTileInfo> specialTiles = null, bool mergeTiles = true)
         {
-            return TileAnimations.DestroyTilesAnimation(_tiles, matchedPosition, mergeTiles);
+            return TileAnimations.DestroyTilesAnimation(_tiles, matchedPosition, specialTiles, mergeTiles);
         }
 
         public Tween MoveTiles(List<MovedTileInfo> movedTiles)
@@ -165,6 +167,11 @@ namespace Gazeus.DesafioMatch3.Views
         public Tween SwapTiles(int fromX, int fromY, int toX, int toY)
         {
             return TileAnimations.SwapTilesAnimation(_tiles, _tileSpots, fromX, fromY, toX, toY);
+        }
+
+        public Tween ReplaceTiles(List<AddedTileInfo> tileInfos)
+        {
+            return TileAnimations.ReplaceTilesAnimation(_tileSpots, tileInfos, _tiles, _tilePrefabRepository);
         }
         #endregion
 

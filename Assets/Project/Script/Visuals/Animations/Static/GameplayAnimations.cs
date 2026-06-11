@@ -26,7 +26,8 @@ namespace Gazeus.DesafioMatch3
             Sequence sequence = DOTween.Sequence();
             sequence.SetTarget(boardView);
             sequence.SetLink(boardView.gameObject);
-            sequence.Append(boardView.DestroyTiles(boardSequence.MatchedPosition));
+            sequence.Append(boardView.DestroyTiles(boardSequence.MatchedPosition, boardSequence.SpecialTiles));
+            sequence.Append(boardView.ReplaceTiles(boardSequence.SpecialTiles));
             sequence.AppendCallback(() =>
             {
                 onMatch?.Invoke(boardSequence);
