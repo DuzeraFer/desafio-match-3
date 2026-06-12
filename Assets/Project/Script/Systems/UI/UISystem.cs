@@ -179,8 +179,11 @@ namespace Gazeus.DesafioMatch3.Systems
             if (_currentPopup == null)
                 return;
 
-            OnPopupClose?.Invoke(_currentPopup);
-            await _currentPopup.HideAsync();
+            UIScreenView popup = _currentPopup;
+            _currentPopup = null;
+
+            OnPopupClose?.Invoke(popup);
+            await popup.HideAsync();
         }
 
         private static async UniTask RunTransition(Func<UniTask> transition)
