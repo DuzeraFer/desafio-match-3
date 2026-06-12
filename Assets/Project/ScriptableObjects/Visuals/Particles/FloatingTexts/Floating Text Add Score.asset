@@ -15,14 +15,15 @@ MonoBehaviour:
   _type: 1
   _pooledParticle: {fileID: 1447314195516783235, guid: 81c032d31c5662942a5e407c7fd37975, type: 3}
   _duration: 1
-  _rangeX: {x: -0.5, y: 0.5}
-  _rangeY: {x: 0, y: 0.5}
-  _maxDirectionRotationZ: 15
-  _durationMoveUp: 0.25
-  _durationDisappear: 0.5
-  _position: {x: 0, y: 0, z: 0}
+  _applyColorToChildrens: 0
+  _position: {x: 0, y: 0, z: -2}
   _rotation: {x: 0, y: 0, z: 0}
   _scale: {x: 0, y: 0, z: 0}
   _poolStartSize: 5
   _poolMaxSize: 15
   _id: FLOATING_TEXT_ADD_SCORE
+  _rangeX: {x: -0.5, y: 0.5}
+  _rangeY: {x: 0, y: 0.5}
+  _maxDirectionRotationZ: 15
+  _durationMoveUp: 0.25
+  _durationDisappear: 0.5

@@ -18,6 +18,11 @@ MonoBehaviour:
   othersFolder: 
   Particles:
   - {fileID: 11400000, guid: 346650f15f0c107448d1e3808b8b9021, type: 2}
+  - {fileID: 11400000, guid: e1cabf314b1c21c46a045e371da0b401, type: 2}
+  - {fileID: 11400000, guid: 7ee292b9703881a4294821ce247430e2, type: 2}
+  - {fileID: 11400000, guid: 8f7940ac0eedc314a9275980c14521e9, type: 2}
   FloatingTexts:
   - {fileID: 11400000, guid: b8cecdcf416be114e85d615ddf65b42f, type: 2}
-  Others: []
+  Others:
+  - {fileID: 11400000, guid: e6ed248f52e7c6645bff0c7d7531042d, type: 2}
+  - {fileID: 11400000, guid: a18b3747eb4ae0f4fb0fcca624abb5d3, type: 2}

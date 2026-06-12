@@ -11,16 +11,7 @@ namespace Gazeus.DesafioMatch3
 
         [SerializeField] private PooledParticle _pooledParticle;
         [SerializeField] private float _duration;
-        #endregion
-
-        #region Floating Text
-        [Space(5)]
-        [Header("Floating Text Settings")]
-        [SerializeField] private Vector2 _rangeX = new(-1f, 1f);
-        [SerializeField] private Vector2 _rangeY = new(1f, 2f);
-        [SerializeField, Range(0f, 90f)] private float _maxDirectionRotationZ = 25f;
-        [SerializeField, Range(0.1f, 1f)] private float _durationMoveUp = 0.5f;
-        [SerializeField, Range(0.1f, 1f)] private float _durationDisappear = 0.5f;
+        [SerializeField] private bool _applyColorToChildrens = false;
         #endregion
     
         #region Transform
@@ -38,6 +29,16 @@ namespace Gazeus.DesafioMatch3
         [SerializeField] private int _poolMaxSize = 100;
 
         [SerializeField] private string _id;
+
+        #region Floating Text
+        [Space(5)]
+        [Header("Floating Text Settings")]
+        [SerializeField] private Vector2 _rangeX = new(-1f, 1f);
+        [SerializeField] private Vector2 _rangeY = new(1f, 2f);
+        [SerializeField, Range(0f, 90f)] private float _maxDirectionRotationZ = 25f;
+        [SerializeField, Range(0.1f, 1f)] private float _durationMoveUp = 0.5f;
+        [SerializeField, Range(0.1f, 1f)] private float _durationDisappear = 0.5f;
+        #endregion
         #endregion
 
         #region Properties
@@ -45,6 +46,7 @@ namespace Gazeus.DesafioMatch3
 
         public PooledParticle PooledParticle => _pooledParticle;
         public float Duration => _duration;
+        public bool ApplyColorToChildrens => _applyColorToChildrens;
 
         public Vector2 RangeX => _rangeX;
         public Vector2 RangeY => _rangeY;

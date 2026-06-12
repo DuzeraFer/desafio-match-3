@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d17fc421d41bfe047bfc43ad8abe8794, type: 3}
+  m_Name: Particle Bomb Area
+  m_EditorClassIdentifier: DesafioMatch3::Gazeus.DesafioMatch3.ParticlesSO
+  _type: 0
+  _pooledParticle: {fileID: 1142544710751494171, guid: 2144c65679c1fa141a8dc8c7292f2a1b, type: 3}
+  _duration: 1
+  _applyColorToChildrens: 0
+  _position: {x: 0, y: 0, z: -1}
+  _rotation: {x: 0, y: 0, z: 0}
+  _scale: {x: -0.25, y: -0.25, z: -0.25}
+  _poolStartSize: 2
+  _poolMaxSize: 10
+  _id: PARTICLE_BOMB_AREA
+  _rangeX: {x: -1, y: 1}
+  _rangeY: {x: 1, y: 2}
+  _maxDirectionRotationZ: 25
+  _durationMoveUp: 0.5
+  _durationDisappear: 0.5

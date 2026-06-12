@@ -166,6 +166,37 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  _specialMatchProjectileSO: {fileID: 11400000, guid: 8f7940ac0eedc314a9275980c14521e9, type: 2}
+  _specialMatchHitSO: {fileID: 11400000, guid: 7ee292b9703881a4294821ce247430e2, type: 2}
+  _scoreMatchParticlePathDuration: 1
+  _scoreMatchParticlePathEase:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: -0.5456235
+      outSlope: -0.5456235
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.065632455
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 3.4579265
+      outSlope: 3.4579265
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.035799503
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _scoreMatchParticlePathXOffset: 1
+  _scoreMatchParticlePathYOffset: -0.75
+  _scoreFrameShakeDuration: 0.25
+  _scoreFrameShakeStrength: {x: 0, y: 0, z: 2}
   _slotSelectionScaleInDuration: 0.18
   _slotSelectionScaleInEase: 27
   _slotSelectionScaleOutDuration: 0.12
@@ -180,3 +211,6 @@ MonoBehaviour:
   _scorePunchStrengthRange: {x: 0.05, y: 0.25}
   _scoreShakeDuration: 0.3
   _scoreShakeStrengthRange: {x: 1, y: 4}
+  _rocketBombMoveDuration: 0.5
+  _rocketBombMoveEase: 5
+  _rocketBombScreenOvershoot: 10

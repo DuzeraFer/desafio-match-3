@@ -102,7 +102,12 @@ namespace Gazeus.DesafioMatch3
             }
 
             if (particle.Type == ParticleType.Particle && color.HasValue)
-                ApplyColor(obj.GetComponent<ParticleSystem>(), color.Value);
+            {
+                if (particle.ApplyColorToChildrens)
+                    ApplyColorToChildrens(obj, color.Value);
+                else
+                    ApplyColor(obj, color.Value);
+            }
 
             SetTransform(particle, obj.transform, scale, rotation);
             ReleaseDelayed(particle, obj, particle.Duration);
@@ -131,7 +136,12 @@ namespace Gazeus.DesafioMatch3
             }
 
             if (particle.Type == ParticleType.Particle && color.HasValue)
-                ApplyColor(obj.GetComponent<ParticleSystem>(), color.Value);
+            {
+                if (particle.ApplyColorToChildrens)
+                    ApplyColorToChildrens(obj, color.Value);
+                else
+                    ApplyColor(obj, color.Value);
+            }
 
             SetTransform(particle, obj.transform, scale, rotation);
             return obj;
@@ -291,10 +301,34 @@ namespace Gazeus.DesafioMatch3
             target.localRotation *= Quaternion.Euler(particlesSO.Rotation);
         }
 
-        private static void ApplyColor(ParticleSystem ps, Color color)
+        private static void ApplyColor(PooledParticle obj, Color color)
         {
+            if (!obj.TryGetComponent<ParticleSystem>(out var ps))
+                return;
+
             var main = ps.main;
             main.startColor = color;
+        }
+
+        private static void ApplyColor(GameObject obj, Color color)
+        {
+            if (!obj.TryGetComponent<ParticleSystem>(out var ps))
+                return;
+
+            var main = ps.main;
+            main.startColor = color;
+        }
+
+
+        private static void ApplyColorToChildrens(PooledParticle obj, Color color)
+        {
+            for (int i = 0; i < obj.transform.childCount; i++)
+            {
+                if (obj.transform.GetChild(i) == null)
+                    continue;
+
+                ApplyColor(obj.transform.GetChild(i).gameObject, color);
+            }
         }
 
         public static string FormatId(this string id) => id.ToUpper().Replace(" ", "_");
