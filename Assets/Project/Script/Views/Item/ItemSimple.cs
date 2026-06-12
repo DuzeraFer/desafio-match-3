@@ -60,6 +60,8 @@ namespace Gazeus.DesafioMatch3.Views
 
                 _glowVfx.Play();
             }
+
+            CameraAnimations.ShakeWeak();
         }
 
         private void SetTrailEnabled(bool enabled, Color color = default)

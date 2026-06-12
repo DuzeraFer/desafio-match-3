@@ -5,6 +5,9 @@ namespace Gazeus.DesafioMatch3.Views
 {
     public class ItemBomb : Item
     {
+        [SerializeField] private bool _isRocket;
+        [SerializeField] private Vector3 _direction;
+
         private int _id;
         private Color _color = Color.white;
         private ItemSO _data;
@@ -32,8 +35,19 @@ namespace Gazeus.DesafioMatch3.Views
 
         public override void OnMatch()
         {
-            if (_data != null && _data.MatchParticle != null)
-                Particles.PlayParticle(_data.MatchParticle, position: transform.position, color: _color);
+            if (_data == null || _data.MatchParticle == null)
+                return;
+
+            CameraAnimations.ShakeMedium();
+
+            if (_isRocket)
+            {
+                TileAnimations.RocketBombAnimation(_data.MatchParticle, transform.position, _direction);
+                TileAnimations.RocketBombAnimation(_data.MatchParticle, transform.position, -_direction);
+                return;
+            }
+
+            Particles.PlayParticle(_data.MatchParticle, position: transform.position, color: _color);
         }
     }
 }

@@ -110,6 +110,8 @@ MonoBehaviour:
   _canvasGroup: {fileID: 3866762161939701885}
   _settingsButton: {fileID: 2442346372844061584}
   _scoreText: {fileID: 860442717932627301}
+  _scoreFrame: {fileID: 1142183430488220626}
+  _largeMatchMinCount: 5
 --- !u!1 &8016259512942792079
 GameObject:
   m_ObjectHideFlags: 0
@@ -122,6 +124,7 @@ GameObject:
   - component: {fileID: 2851177985610574494}
   - component: {fileID: 2767536753297432254}
   - component: {fileID: 7105487198777763646}
+  - component: {fileID: 2893190758024816384}
   m_Layer: 5
   m_Name: Root
   m_TagString: Untagged
@@ -142,8 +145,8 @@ RectTransform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5815156529494197897}
-  - {fileID: 1142183430488220626}
   - {fileID: 4782284883762478541}
+  - {fileID: 1142183430488220626}
   m_Father: {fileID: 3701078871448599562}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -206,6 +209,20 @@ MonoBehaviour:
   _showAnimationDelay: 0.5
   _hideAnimationDelay: 0
   _target: {fileID: 5815156529494197897}
+--- !u!114 &2893190758024816384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8016259512942792079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03f255e3b375b67409868ca2a2ccd8bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DesafioMatch3::Gazeus.DesafioMatch3.UIAnimationShake
+  _transform: {fileID: 4782284883762478541}
+  _strengthMultiplier: 0.1
 --- !u!1001 &4737446124817290990
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -423,9 +440,25 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5047024227261708997, guid: 8df23ef826d18e844a21d4daf67167c8, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5740136160964950820, guid: 8df23ef826d18e844a21d4daf67167c8, type: 3}
       propertyPath: m_Name
       value: Board_pfb
+      objectReference: {fileID: 0}
+    - target: {fileID: 6401613183949173680, guid: 8df23ef826d18e844a21d4daf67167c8, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8794518096558588614, guid: 8df23ef826d18e844a21d4daf67167c8, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8988430592744187075, guid: 8df23ef826d18e844a21d4daf67167c8, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
