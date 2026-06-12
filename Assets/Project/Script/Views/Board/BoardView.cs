@@ -73,6 +73,7 @@ namespace Gazeus.DesafioMatch3.Views
 
         public void ClearBoard()
         {
+            DOTween.Kill(this);
             ClearTileSpotSelection(true);
 
             if (_tileSpots != null)
@@ -119,6 +120,15 @@ namespace Gazeus.DesafioMatch3.Views
             _selectedTileSpot.SetSelected(true);
         }
 
+        public void TriggerBombMatchAt(int x, int y)
+        {
+            if (!HasTile(x, y))
+                return;
+
+            if (_tiles[y][x].TryGetComponent(out ItemBomb bomb))
+                bomb.OnMatch();
+        }
+
         private void SetBackgroundSize()
         {
             if (_background == null)
@@ -154,9 +164,10 @@ namespace Gazeus.DesafioMatch3.Views
             return TileAnimations.ReplaceTileAnimation(_tileSpots, tileInfo, _tiles, _tilePrefabRepository);
         }
 
-        public Tween DestroyTiles(List<Vector2Int> matchedPosition, List<AddedTileInfo> specialTiles = null, bool mergeTiles = true)
+        public Tween DestroyTiles(List<Vector2Int> matchedPosition, List<AddedTileInfo> specialTiles = null,
+            bool mergeTiles = true, bool playMatchEffects = true)
         {
-            return TileAnimations.DestroyTilesAnimation(_tiles, matchedPosition, specialTiles, mergeTiles);
+            return TileAnimations.DestroyTilesAnimation(_tiles, matchedPosition, specialTiles, mergeTiles, playMatchEffects);
         }
 
         public Tween MoveTiles(List<MovedTileInfo> movedTiles)
@@ -172,6 +183,11 @@ namespace Gazeus.DesafioMatch3.Views
         public Tween ReplaceTiles(List<AddedTileInfo> tileInfos)
         {
             return TileAnimations.ReplaceTilesAnimation(_tileSpots, tileInfos, _tiles, _tilePrefabRepository);
+        }
+
+        public void SynchronizeTiles()
+        {
+            TileAnimations.SynchronizeTiles(_tiles, _tileSpots, _boardContainer != null ? _boardContainer.transform : null);
         }
         #endregion
 
@@ -197,6 +213,17 @@ namespace Gazeus.DesafioMatch3.Views
                 && x >= 0
                 && x < _tileSpots[y].Length
                 && _tileSpots[y][x] != null;
+        }
+
+        private bool HasTile(int x, int y)
+        {
+            return _tiles != null
+                && y >= 0
+                && y < _tiles.Length
+                && _tiles[y] != null
+                && x >= 0
+                && x < _tiles[y].Length
+                && _tiles[y][x] != null;
         }
 
         private Vector3 GetTileSpotStep(Vector2Int offset, Vector3 fallbackDirection)

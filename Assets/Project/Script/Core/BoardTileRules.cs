@@ -10,7 +10,9 @@ namespace Gazeus.DesafioMatch3.Core
 
         private readonly List<int> _normalTileTypes = new();
         private readonly Dictionary<int, List<int>> _specialTileTypesByMatchCount = new();
+        private readonly Dictionary<int, Color> _tileColorsByType = new();
         private readonly HashSet<int> _matchableTileTypes = new();
+        private readonly HashSet<int> _specialTileTypes = new();
 
         public IReadOnlyList<int> NormalTileTypes => _normalTileTypes;
 
@@ -18,7 +20,9 @@ namespace Gazeus.DesafioMatch3.Core
         {
             _normalTileTypes.Clear();
             _specialTileTypesByMatchCount.Clear();
+            _tileColorsByType.Clear();
             _matchableTileTypes.Clear();
+            _specialTileTypes.Clear();
 
             if (itemsList != null)
             {
@@ -28,9 +32,12 @@ namespace Gazeus.DesafioMatch3.Core
                     if (item == null)
                         continue;
 
+                    _tileColorsByType[i] = item.Color;
+
                     if (item.Special)
                     {
                         AddSpecialTileType(item.MatchesToSpawn, i);
+                        _specialTileTypes.Add(i);
                         continue;
                     }
 
@@ -55,6 +62,16 @@ namespace Gazeus.DesafioMatch3.Core
         public bool IsMatchableTileType(int tileType)
         {
             return _matchableTileTypes.Contains(tileType);
+        }
+
+        public bool IsSpecialTileType(int tileType)
+        {
+            return _specialTileTypes.Contains(tileType);
+        }
+
+        public Color GetTileColor(int tileType)
+        {
+            return _tileColorsByType.TryGetValue(tileType, out Color color) ? color : Color.white;
         }
 
         public int GetRandomNormalTileType()

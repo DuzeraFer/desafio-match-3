@@ -9,6 +9,8 @@ namespace Gazeus.DesafioMatch3.Models
         public List<AddedTileInfo> AddedTiles { get; set; }
         public List<Vector2Int> MatchedPosition { get; set; }
         public List<AddedTileInfo> SpecialTiles { get; set; }
+        public Color MatchColor { get; set; } = Color.white;
+        public bool PlayMatchEffects { get; set; } = true;
 
         public Vector2 MatchCenterPosition
         {

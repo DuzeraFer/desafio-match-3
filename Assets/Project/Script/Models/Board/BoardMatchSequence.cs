@@ -8,6 +8,5 @@ namespace Gazeus.DesafioMatch3.Models
         public readonly List<Vector2Int> Positions = new();
         public readonly List<GameObject> Tiles = new();
         public Vector3 MergePosition;
-        public Color MatchColor;
     }
 }

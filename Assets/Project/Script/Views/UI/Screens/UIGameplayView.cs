@@ -1,4 +1,5 @@
 using Gazeus.DesafioMatch3.Systems;
+using Gazeus.DesafioMatch3.Models;
 using TMPro;
 using UnityEngine;
 
@@ -9,6 +10,8 @@ namespace Gazeus.DesafioMatch3.Views
         [Header("Unique Settings")]
         [SerializeField] private UIButtonView _settingsButton;
         [SerializeField] private TextMeshProUGUI _scoreText;
+        [SerializeField] private RectTransform _scoreFrame;
+        [SerializeField, Min(1)] private int _largeMatchMinCount = 5;
 
         private Vector3 _textInitialScale;
         private Quaternion _textInitialRotation;
@@ -35,8 +38,13 @@ namespace Gazeus.DesafioMatch3.Views
             if (_settingsButton != null)
                 _settingsButton.OnClick += OnSettingsClicked;
 
+            if (UISystem.GameController == null)
+                return;
+
             if (UISystem.GameController.Score != null)
                 UISystem.GameController.Score.OnScoreChanged += SetScore;
+
+            UISystem.GameController.OnMatch += OnMatch;
         }
 
         private void UnbindEvents()
@@ -44,8 +52,13 @@ namespace Gazeus.DesafioMatch3.Views
             if (_settingsButton != null)
                 _settingsButton.OnClick -= OnSettingsClicked;
 
+            if (UISystem.GameController == null)
+                return;
+
             if (UISystem.GameController.Score != null)
                 UISystem.GameController.Score.OnScoreChanged -= SetScore;
+
+            UISystem.GameController.OnMatch -= OnMatch;
         }
 
         private void SetScore(int score)
@@ -66,6 +79,18 @@ namespace Gazeus.DesafioMatch3.Views
             _ = UISystem.ShowPopup("Settings");
         }
 
+        private void OnMatch(BoardSequence boardSequence)
+        {
+            if (_scoreFrame == null)
+                return;
+                
+            if (!ShouldPlayLargeMatchParticle(boardSequence))
+                return;
+
+            Vector3 matchPosition = GetMatchWorldPosition(boardSequence);
+            TileAnimations.ScoreMatchParticleAnimation(matchPosition, boardSequence, _scoreFrame);
+        }
+
         private void ResetTextTransforms()
         {
             if (_scoreText == null)
@@ -73,6 +98,23 @@ namespace Gazeus.DesafioMatch3.Views
 
             _scoreText.transform.localScale = _textInitialScale;
             _scoreText.transform.localRotation = _textInitialRotation;
+        }
+
+        private bool ShouldPlayLargeMatchParticle(BoardSequence boardSequence)
+        {
+            return boardSequence != null
+                && ((boardSequence.SpecialTiles != null && boardSequence.SpecialTiles.Count > 0)
+                    || (boardSequence.MatchedPosition != null && boardSequence.MatchedPosition.Count >= _largeMatchMinCount));
+        }
+
+        private Vector3 GetMatchWorldPosition(BoardSequence boardSequence)
+        {
+            Vector2 matchPosition = boardSequence.MatchCenterPosition;
+            if (boardSequence.SpecialTiles != null && boardSequence.SpecialTiles.Count > 0)
+                matchPosition = boardSequence.SpecialTiles[0].Position;
+
+            BoardView boardView = UISystem.GameController.BoardView;
+            return boardView != null ? boardView.GetTileWorldPosition(matchPosition) : transform.position;
         }
     }
 }

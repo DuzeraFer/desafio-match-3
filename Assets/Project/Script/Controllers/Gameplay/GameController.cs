@@ -29,6 +29,7 @@ namespace Gazeus.DesafioMatch3.Controllers
         private Score _score;
         public Score Score => _score;
         public int ScorePerMatch => _scorePerMatch;
+        public BoardView BoardView => _boardView;
 
         public event Action<BoardSequence> OnMatch;
 
@@ -142,13 +143,27 @@ namespace Gazeus.DesafioMatch3.Controllers
                 }
 
                 _isAnimating = true;
+                List<Vector2Int> activatedSpecialPositions = _gameService.GetActivatedSpecialPositionsAfterSwap(fromX, fromY, x, y);
                 _boardView.SwapTiles(fromX, fromY, x, y).onComplete += () =>
                 {
                     bool isValid = _gameService.IsValidMovement(fromX, fromY, x, y);
                     if (isValid)
                     {
-                        List<BoardSequence> swapResult = _gameService.SwapTile(fromX, fromY, x, y);
-                        GameplayAnimations.UpdateBoardAnimation(swapResult, _boardView, 0, OnMatchHappen, () => _isAnimating = false);
+                        List<BoardSequence> swapResult;
+                        if (activatedSpecialPositions.Count > 0)
+                        {
+                            TriggerMovedBombs(fromX, fromY, x, y);
+                            swapResult = _gameService.SwapAndActivateSpecialTiles(fromX, fromY, x, y, activatedSpecialPositions);
+                        }
+                        else
+                        {
+                            swapResult = _gameService.SwapTile(fromX, fromY, x, y);
+                        }
+
+                        if (swapResult.Count > 0)
+                            GameplayAnimations.UpdateBoardAnimation(swapResult, _boardView, 0, OnMatchHappen, () => _isAnimating = false);
+                        else
+                            _isAnimating = false;
                     }
                     else
                     {
@@ -171,9 +186,17 @@ namespace Gazeus.DesafioMatch3.Controllers
             _boardView?.ClearTileSpotSelection();
         }
 
+        private void TriggerMovedBombs(int fromX, int fromY, int toX, int toY)
+        {
+            _boardView.TriggerBombMatchAt(fromX, fromY);
+            _boardView.TriggerBombMatchAt(toX, toY);
+        }
+
         private void OnMatchHappen(BoardSequence boardSequence)
         {
-            if (boardSequence.MatchedPosition != null && boardSequence.MatchedPosition.Count > 0)
+            if (boardSequence.PlayMatchEffects
+                && boardSequence.MatchedPosition != null
+                && boardSequence.MatchedPosition.Count > 0)
             {
                 _score.AddScore(boardSequence.MatchedPosition.Count * _scorePerMatch);
                 OnMatch?.Invoke(boardSequence);
