@@ -114,6 +114,27 @@ namespace Gazeus.DesafioMatch3
         public float TileMatchDestroyScaleDuration => _tileMatchDestroyScaleDuration;
         public AnimationCurve TileMatchDestroyScaleEase => _tileMatchDestroyScaleEase;
 
+        [Header("Tile Match Special Settings")]
+        [SerializeField] private ParticlesSO _specialMatchProjectileSO;
+        [SerializeField] private ParticlesSO _specialMatchHitSO;
+        [SerializeField, Range(0.1f, 2f)] private float _scoreMatchParticlePathDuration = 0.65f;
+        [SerializeField] private AnimationCurve _scoreMatchParticlePathEase = AnimationCurve.EaseInOut(0, 0, 1, 1);
+        [SerializeField, Range(-5f, 5f)] private float _scoreMatchParticlePathXOffset = 0;
+        [SerializeField, Range(-100f, 100f)] private float _scoreMatchParticlePathYOffset = 0;
+        [SerializeField, Range(0.05f, 1f)] private float _scoreFrameShakeDuration = 0.25f;
+        [SerializeField] private Vector3 _scoreFrameShakeStrength = new(0f, 0f, 2f);
+
+        public ParticlesSO SpecialMatchProjectileSO => _specialMatchProjectileSO;
+        public ParticlesSO SpecialMatchHitSO => _specialMatchHitSO;
+
+        public float ScoreMatchParticlePathDuration => _scoreMatchParticlePathDuration;
+        public AnimationCurve ScoreMatchParticlePathEase => _scoreMatchParticlePathEase;
+        public float ScoreMatchParticlePathXOffset => _scoreMatchParticlePathXOffset;
+        public float ScoreMatchParticlePathYOffset => _scoreMatchParticlePathYOffset;
+
+        public float ScoreFrameShakeDuration => _scoreFrameShakeDuration;
+        public Vector3 ScoreFrameShakeStrength => _scoreFrameShakeStrength;
+
         [Header("Slot Selection Settings")]
         [SerializeField, Range(0, 1)] private float _slotSelectionScaleInDuration = 0.18f;
         [SerializeField] private Ease _slotSelectionScaleInEase = Ease.OutBack;
@@ -142,7 +163,7 @@ namespace Gazeus.DesafioMatch3
         [SerializeField] private Vector2 _scorePunchStrengthRange;
         [SerializeField] private float _scoreShakeDuration;
         [SerializeField] private Vector2 _scoreShakeStrengthRange;
-
+        
         public ParticlesSO TextFeedbackSO => _textFeedbackSO;
         public Vector2 ScoreStrengthMultiplierRange => _scoreStrengthMultiplierRange;
         public Vector2Int ScoreInvLerpRange => _scoreInvLerpRange;
@@ -151,6 +172,17 @@ namespace Gazeus.DesafioMatch3
         public Vector2 ScorePunchStrengthRange => _scorePunchStrengthRange;
         public float ScoreShakeDuration => _scoreShakeDuration;
         public Vector2 ScoreShakeStrengthRange => _scoreShakeStrengthRange;
+        #endregion
+
+        #region Bomb Animations Settings
+        [Header("Bomb Rocket Settings")]
+        [SerializeField, Range(0.1f, 2f)] private float _rocketBombMoveDuration = 0.45f;
+        [SerializeField] private Ease _rocketBombMoveEase = Ease.InQuad;
+        [SerializeField, Range(0f, 100f)] private float _rocketBombScreenOvershoot = 50f;
+
+        public float RocketBombMoveDuration => _rocketBombMoveDuration;
+        public Ease RocketBombMoveEase => _rocketBombMoveEase;
+        public float RocketBombScreenOvershoot => _rocketBombScreenOvershoot;
         #endregion
     }
 }

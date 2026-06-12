@@ -5,6 +5,7 @@ using Gazeus.DesafioMatch3.Views;
 using DG.Tweening;
 using UnityEngine;
 using Gazeus.DesafioMatch3.Systems;
+using System;
 
 namespace Gazeus.DesafioMatch3
 {
@@ -31,13 +32,20 @@ namespace Gazeus.DesafioMatch3
         #region Animations
         public static Tween CreateTileAnimation(TileSpotView[][] tileSpots, List<AddedTileInfo> addedTiles, GameObject[][] tiles, TilePrefabRepository tilePrefabRepository)
         {
+            if (tileSpots == null || addedTiles == null || tiles == null || tilePrefabRepository == null || addedTiles.Count == 0)
+                return DOVirtual.DelayedCall(0f, () => { });
+
             Sequence sequence = DOTween.Sequence();
             for (int i = 0; i < addedTiles.Count; i++)
             {
                 AddedTileInfo addedTileInfo = addedTiles[i];
                 Vector2Int position = addedTileInfo.Position;
 
+                if (!HasTileSpot(tileSpots, position) || !IsInsideTiles(tiles, position))
+                    continue;
+
                 TileSpotView tileSpot = tileSpots[position.y][position.x];
+                ClearSlotForNewTile(tiles, tileSpots, position);
 
                 GameObject tile = tilePrefabRepository.CreateItem(addedTileInfo.Type);
                 if (tile == null)
@@ -61,15 +69,10 @@ namespace Gazeus.DesafioMatch3
                 return DOVirtual.DelayedCall(0f, () => { });
 
             Vector2Int position = tileInfo.Position;
-            if (!HasTileSpot(tileSpots, position))
+            if (!HasTileSpot(tileSpots, position) || !IsInsideTiles(tiles, position))
                 return DOVirtual.DelayedCall(0f, () => { });
 
-            GameObject currentTile = tiles[position.y][position.x];
-            if (currentTile != null)
-            {
-                currentTile.transform.DOKill();
-                Object.Destroy(currentTile);
-            }
+            ClearSlotForNewTile(tiles, tileSpots, position);
 
             GameObject tile = tilePrefabRepository.CreateItem(tileInfo.Type);
             if (tile == null)
@@ -117,7 +120,8 @@ namespace Gazeus.DesafioMatch3
             return sequence;
         }
 
-        public static Tween DestroyTilesAnimation(GameObject[][] tiles, List<Vector2Int> matchedPosition, List<AddedTileInfo> specialTiles = null, bool mergeTiles = true)
+        public static Tween DestroyTilesAnimation(GameObject[][] tiles, List<Vector2Int> matchedPosition,
+            List<AddedTileInfo> specialTiles = null, bool mergeTiles = true, bool playMatchEffects = true)
         {
             if (tiles == null || matchedPosition == null || matchedPosition.Count == 0)
                 return DOVirtual.DelayedCall(0f, () => { });
@@ -188,19 +192,22 @@ namespace Gazeus.DesafioMatch3
             }
 
             bool hasScaleTween = false;
-            sequence.AppendCallback(() =>
+            if (playMatchEffects)
             {
-                for (int groupIndex = 0; groupIndex < matchedTileGroups.Count; groupIndex++)
+                sequence.AppendCallback(() =>
                 {
-                    SpawnScoreText(matchedTileGroups[groupIndex]);
+                    for (int groupIndex = 0; groupIndex < matchedTileGroups.Count; groupIndex++)
+                    {
+                        SpawnScoreText(matchedTileGroups[groupIndex]);
 
-                    Item item = GetItem(matchedTileGroups[groupIndex].Tiles[0]);
-                    if (item == null)
-                        return;
+                        Item item = GetItem(matchedTileGroups[groupIndex].Tiles[0]);
+                        if (item == null)
+                            return;
 
-                    item.OnMatch();
-                }
-            });
+                        item.OnMatch();
+                    }
+                });
+            }
 
             for (int i = 0; i < tilesToDestroy.Count; i++)
             {
@@ -229,7 +236,7 @@ namespace Gazeus.DesafioMatch3
                     if (tilesToDestroy[i] != null)
                     {
                         tilesToDestroy[i].transform.DOKill();
-                        Object.Destroy(tilesToDestroy[i]);
+                        UnityEngine.Object.Destroy(tilesToDestroy[i]);
                     }
                 }
             });
@@ -239,6 +246,9 @@ namespace Gazeus.DesafioMatch3
 
         public static Tween MoveTilesAnimation(GameObject[][] tiles, TileSpotView[][] tileSpots, List<MovedTileInfo> movedTiles)
         {
+            if (tiles == null || tileSpots == null || movedTiles == null || movedTiles.Count == 0)
+                return DOVirtual.DelayedCall(0f, () => { });
+
             GameObject[][] tilesCopy = new GameObject[tiles.Length][];
             for (int y = 0; y < tiles.Length; y++)
             {
@@ -249,24 +259,173 @@ namespace Gazeus.DesafioMatch3
                 }
             }
 
-            Sequence sequence = DOTween.Sequence();
+            List<MovedTileInfo> validMoves = new();
+            List<GameObject> movingTiles = new();
             for (int i = 0; i < movedTiles.Count; i++)
             {
                 MovedTileInfo movedTileInfo = movedTiles[i];
+                if (movedTileInfo == null)
+                    continue;
 
                 Vector2Int from = movedTileInfo.From;
                 Vector2Int to = movedTileInfo.To;
+                if (!HasTile(tilesCopy, from) || !HasTileSpot(tileSpots, to) || !IsInsideTiles(tiles, to))
+                    continue;
 
-                sequence.Join(SetTileAnimation(tiles[from.y][from.x], tileSpots[to.y][to.x].transform));
-
-                tiles[to.y][to.x] = tiles[from.y][from.x];
+                validMoves.Add(movedTileInfo);
+                movingTiles.Add(tilesCopy[from.y][from.x]);
             }
+
+            if (validMoves.Count == 0)
+                return DOVirtual.DelayedCall(0f, () => { });
+
+            HashSet<GameObject> movingTileSet = new(movingTiles);
+            for (int i = 0; i < validMoves.Count; i++)
+            {
+                Vector2Int from = validMoves[i].From;
+                if (IsInsideTiles(tiles, from) && tiles[from.y][from.x] == movingTiles[i])
+                    tiles[from.y][from.x] = null;
+            }
+
+            Sequence sequence = DOTween.Sequence();
+            for (int i = 0; i < validMoves.Count; i++)
+            {
+                MovedTileInfo movedTileInfo = validMoves[i];
+                GameObject tile = movingTiles[i];
+
+                Vector2Int to = movedTileInfo.To;
+
+                ClearSlotForNewTile(tiles, tileSpots, to, movingTileSet);
+
+                sequence.Join(SetTileAnimation(tile, tileSpots[to.y][to.x].transform));
+                tiles[to.y][to.x] = tile;
+            }
+
+            return sequence;
+        }
+
+        public static Tween RocketBombAnimation(ParticlesSO particleSO, Vector3 startPosition, Vector3 direction)
+        {
+            if (particleSO == null || Configs == null)
+                return null;
+
+            if (!Particles.TryGetParticle(particleSO, out PooledParticle rocket, position: startPosition))
+                return null;
+
+            Transform rocketTransform = rocket.transform;
+
+            if (direction.magnitude < 0)
+                rocketTransform.Rotate(new(0, 0, 180));
+
+            Vector3 endPosition = GetOutsideScreenPosition(startPosition, direction);
+
+            rocketTransform.DOKill();
+            rocketTransform.position = startPosition;
+            ClearTrails(rocket);
+
+            return rocketTransform
+                .DOMove(endPosition, Configs.RocketBombMoveDuration)
+                .SetEase(Configs.RocketBombMoveEase)
+                .OnComplete(() =>
+                {
+                    ClearTrails(rocket);
+                    Particles.Release(particleSO, rocket);
+                });
+        }
+
+        public static Tween ScoreMatchParticleAnimation(Vector3 startPosition, BoardSequence boardSequence, RectTransform scoreFrame, Action onComplete = null)
+        {
+            if (scoreFrame == null)
+                return null;
+
+            Color matchColor = Color.white;
+            
+            if (boardSequence != null)
+                matchColor = boardSequence.MatchColor;
+
+            if (!Particles.TryGetParticle(Configs.SpecialMatchProjectileSO, out PooledParticle projectile, position: startPosition, color: matchColor))
+                return null;
+
+            Transform particleTransform = projectile.transform;
+            particleTransform.DOKill();
+            scoreFrame.DOKill();
+
+            Vector3 endPosition = scoreFrame.position
+                + Vector3.up * Configs.ScoreMatchParticlePathYOffset;
+            Vector3 middlePosition = Vector3.Lerp(startPosition, endPosition, 0.5f)
+                + Vector3.right * Configs.ScoreMatchParticlePathXOffset;
+
+            Vector3[] path =
+            {
+                startPosition,
+                middlePosition,
+                endPosition
+            };
+
+            Sequence sequence = DOTween.Sequence();
+
+            sequence.Append(particleTransform.DOPath(path, Configs.ScoreMatchParticlePathDuration, PathType.CatmullRom)
+                .SetEase(Configs.ScoreMatchParticlePathEase));
+            sequence.Insert(Configs.ScoreMatchParticlePathDuration * 0.9f, scoreFrame.DOShakeRotation(Configs.ScoreFrameShakeDuration, Configs.ScoreFrameShakeStrength));
+            sequence.AppendCallback(() =>
+            {
+               Particles.PlayParticle(Configs.SpecialMatchHitSO, position: particleTransform.position, color: matchColor);
+               CameraAnimations.ShakeStrong();
+            });
+                
+            sequence.OnComplete(() =>
+            {
+                Particles.Release(Configs.SpecialMatchProjectileSO, projectile);
+
+                if (onComplete != null)
+                    onComplete.Invoke();
+            });
 
             return sequence;
         }
         #endregion
 
         #region Helpers
+        public static void SynchronizeTiles(GameObject[][] tiles, TileSpotView[][] tileSpots, Transform boardRoot = null)
+        {
+            if (tiles == null || tileSpots == null)
+                return;
+
+            ResolveDuplicateTileReferences(tiles, tileSpots);
+
+            HashSet<GameObject> referencedTiles = new();
+            for (int y = 0; y < tiles.Length; y++)
+            {
+                if (tiles[y] == null)
+                    continue;
+
+                for (int x = 0; x < tiles[y].Length; x++)
+                {
+                    Vector2Int position = new(x, y);
+                    GameObject tile = tiles[y][x];
+                    if (tile == null)
+                    {
+                        tiles[y][x] = null;
+                        continue;
+                    }
+
+                    if (!HasTileSpot(tileSpots, position))
+                    {
+                        tiles[y][x] = null;
+                        continue;
+                    }
+
+                    referencedTiles.Add(tile);
+
+                    Transform targetParent = tileSpots[y][x].transform;
+                    tile.transform.SetParent(targetParent, true);
+                    tile.transform.position = targetParent.position;
+                }
+            }
+
+            DestroyUnreferencedTileObjects(boardRoot, referencedTiles);
+        }
+
         private static List<BoardMatchSequence> GetMatchedTileGroups(GameObject[][] tiles, List<Vector2Int> matchedPosition)
         {
             List<BoardMatchSequence> groups = new();
@@ -303,7 +462,6 @@ namespace Gazeus.DesafioMatch3
                 }
 
                 group.MergePosition = GetMatchedTilesMergePosition(group);
-                group.MatchColor = GetMatchColor(group);
                 groups.Add(group);
             }
 
@@ -387,22 +545,6 @@ namespace Gazeus.DesafioMatch3
             return null;
         }
 
-        private static Color GetMatchColor(BoardMatchSequence group)
-        {
-            if (group == null)
-                return Color.white;
-
-            for (int i = 0; i < group.Tiles.Count; i++)
-            {
-                Item item = GetItem(group.Tiles[i]);
-
-                if (item != null)
-                    return item.Color;
-            }
-
-            return Color.white;
-        }
-
         private static bool HasTile(GameObject[][] tiles, Vector2Int position)
         {
             return tiles != null
@@ -414,6 +556,16 @@ namespace Gazeus.DesafioMatch3
                 && tiles[position.y][position.x] != null;
         }
 
+        private static bool IsInsideTiles(GameObject[][] tiles, Vector2Int position)
+        {
+            return tiles != null
+                && position.y >= 0
+                && position.y < tiles.Length
+                && tiles[position.y] != null
+                && position.x >= 0
+                && position.x < tiles[position.y].Length;
+        }
+
         private static bool HasTileSpot(TileSpotView[][] tileSpots, Vector2Int position)
         {
             return tileSpots != null
@@ -423,6 +575,190 @@ namespace Gazeus.DesafioMatch3
                 && position.x >= 0
                 && position.x < tileSpots[position.y].Length
                 && tileSpots[position.y][position.x] != null;
+        }
+
+        private static void ClearSlotForNewTile(GameObject[][] tiles, TileSpotView[][] tileSpots, Vector2Int position,
+            HashSet<GameObject> protectedTiles = null)
+        {
+            if (!IsInsideTiles(tiles, position))
+                return;
+
+            GameObject currentTile = tiles[position.y][position.x];
+            if (currentTile == null)
+            {
+                tiles[position.y][position.x] = null;
+                return;
+            }
+
+            if (protectedTiles != null && protectedTiles.Contains(currentTile))
+            {
+                tiles[position.y][position.x] = null;
+                return;
+            }
+
+            Transform expectedParent = HasTileSpot(tileSpots, position) ? tileSpots[position.y][position.x].transform : null;
+            bool isReferencedElsewhere = IsReferencedOutsidePosition(tiles, currentTile, position);
+            if (!isReferencedElsewhere || currentTile.transform.parent == expectedParent)
+            {
+                ClearReferencesToTile(tiles, currentTile);
+                DestroyTileObject(currentTile);
+                return;
+            }
+
+            tiles[position.y][position.x] = null;
+        }
+
+        private static bool IsReferencedOutsidePosition(GameObject[][] tiles, GameObject tile, Vector2Int ignoredPosition)
+        {
+            if (tiles == null || tile == null)
+                return false;
+
+            for (int y = 0; y < tiles.Length; y++)
+            {
+                if (tiles[y] == null)
+                    continue;
+
+                for (int x = 0; x < tiles[y].Length; x++)
+                {
+                    if (x == ignoredPosition.x && y == ignoredPosition.y)
+                        continue;
+
+                    if (tiles[y][x] == tile)
+                        return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static void ClearReferencesToTile(GameObject[][] tiles, GameObject tile)
+        {
+            if (tiles == null || tile == null)
+                return;
+
+            for (int y = 0; y < tiles.Length; y++)
+            {
+                if (tiles[y] == null)
+                    continue;
+
+                for (int x = 0; x < tiles[y].Length; x++)
+                {
+                    if (tiles[y][x] == tile)
+                        tiles[y][x] = null;
+                }
+            }
+        }
+
+        private static void DestroyTileObject(GameObject tile)
+        {
+            if (tile == null)
+                return;
+
+            tile.transform.DOKill();
+            tile.SetActive(false);
+            UnityEngine.Object.Destroy(tile);
+        }
+
+        private static void ResolveDuplicateTileReferences(GameObject[][] tiles, TileSpotView[][] tileSpots)
+        {
+            Dictionary<GameObject, List<Vector2Int>> references = new();
+
+            for (int y = 0; y < tiles.Length; y++)
+            {
+                if (tiles[y] == null)
+                    continue;
+
+                for (int x = 0; x < tiles[y].Length; x++)
+                {
+                    GameObject tile = tiles[y][x];
+                    if (tile == null)
+                    {
+                        tiles[y][x] = null;
+                        continue;
+                    }
+
+                    Vector2Int position = new(x, y);
+                    if (!HasTileSpot(tileSpots, position))
+                    {
+                        tiles[y][x] = null;
+                        continue;
+                    }
+
+                    if (!references.TryGetValue(tile, out List<Vector2Int> positions))
+                    {
+                        positions = new List<Vector2Int>();
+                        references.Add(tile, positions);
+                    }
+
+                    positions.Add(position);
+                }
+            }
+
+            foreach (KeyValuePair<GameObject, List<Vector2Int>> reference in references)
+            {
+                GameObject tile = reference.Key;
+                List<Vector2Int> positions = reference.Value;
+                if (tile == null || positions.Count <= 1)
+                    continue;
+
+                Vector2Int ownerPosition = ChooseTileOwner(tile, positions, tileSpots);
+                for (int i = 0; i < positions.Count; i++)
+                {
+                    Vector2Int position = positions[i];
+                    if (position == ownerPosition)
+                        continue;
+
+                    if (IsInsideTiles(tiles, position) && tiles[position.y][position.x] == tile)
+                        tiles[position.y][position.x] = null;
+                }
+            }
+        }
+
+        private static Vector2Int ChooseTileOwner(GameObject tile, List<Vector2Int> positions, TileSpotView[][] tileSpots)
+        {
+            for (int i = 0; i < positions.Count; i++)
+            {
+                Vector2Int position = positions[i];
+                if (HasTileSpot(tileSpots, position) && tile.transform.parent == tileSpots[position.y][position.x].transform)
+                    return position;
+            }
+
+            Vector2Int closestPosition = positions[0];
+            float closestDistance = float.MaxValue;
+            for (int i = 0; i < positions.Count; i++)
+            {
+                Vector2Int position = positions[i];
+                if (!HasTileSpot(tileSpots, position))
+                    continue;
+
+                float distance = Vector3.SqrMagnitude(tile.transform.position - tileSpots[position.y][position.x].transform.position);
+                if (distance >= closestDistance)
+                    continue;
+
+                closestDistance = distance;
+                closestPosition = position;
+            }
+
+            return closestPosition;
+        }
+
+        private static void DestroyUnreferencedTileObjects(Transform boardRoot, HashSet<GameObject> referencedTiles)
+        {
+            if (boardRoot == null)
+                return;
+
+            Item[] items = boardRoot.GetComponentsInChildren<Item>(true);
+            for (int i = 0; i < items.Length; i++)
+            {
+                if (items[i] == null)
+                    continue;
+
+                GameObject tile = items[i].gameObject;
+                if (tile == null || referencedTiles.Contains(tile))
+                    continue;
+
+                DestroyTileObject(tile);
+            }
         }
 
         private static bool IsSpecialTilePosition(List<AddedTileInfo> specialTiles, Vector2Int position)
@@ -437,6 +773,48 @@ namespace Gazeus.DesafioMatch3
             }
 
             return false;
+        }
+
+        private static Vector3 GetOutsideScreenPosition(Vector3 startPosition, Vector3 direction)
+        {
+            Camera camera = Camera.main;
+            if (camera != null)
+            {
+                Vector3 viewportPosition = camera.WorldToViewportPoint(startPosition);
+                if (viewportPosition.z > 0f
+                    && viewportPosition.x >= -0.25f
+                    && viewportPosition.x <= 1.25f
+                    && viewportPosition.y >= -0.25f
+                    && viewportPosition.y <= 1.25f)
+                {
+                    float margin = GetViewportOvershoot(camera);
+                    if (Mathf.Abs(direction.x) > 0f)
+                        viewportPosition.x = direction.x > 0f ? 1f + margin : -margin;
+                    else
+                        viewportPosition.y = direction.y > 0f ? 1f + margin : -margin;
+
+                    return camera.ViewportToWorldPoint(viewportPosition);
+                }
+            }
+
+            float screenDistance = Mathf.Abs(direction.x) > 0f ? Screen.width : Screen.height;
+            return startPosition + direction * (screenDistance + Configs.RocketBombScreenOvershoot);
+        }
+
+        private static float GetViewportOvershoot(Camera camera)
+        {
+            if (camera == null || Configs.RocketBombScreenOvershoot <= 0f)
+                return 0f;
+
+            float screenSize = Mathf.Max(Screen.width, Screen.height, 1f);
+            return Configs.RocketBombScreenOvershoot / screenSize;
+        }
+
+        private static void ClearTrails(PooledParticle particle)
+        {
+            TrailRenderer[] trails = particle.GetComponentsInChildren<TrailRenderer>();
+            for (int i = 0; i < trails.Length; i++)
+                trails[i].Clear();
         }
 
         private static Tween SafeMoveTween(GameObject tile, Vector3 endPosition, float duration, Ease ease = Ease.Unset)

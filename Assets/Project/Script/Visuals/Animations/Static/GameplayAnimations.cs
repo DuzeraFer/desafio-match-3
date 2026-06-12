@@ -22,11 +22,13 @@ namespace Gazeus.DesafioMatch3
                 return;
 
             BoardSequence boardSequence = boardSequences[index];
+            boardView.SynchronizeTiles();
 
             Sequence sequence = DOTween.Sequence();
             sequence.SetTarget(boardView);
             sequence.SetLink(boardView.gameObject);
-            sequence.Append(boardView.DestroyTiles(boardSequence.MatchedPosition, boardSequence.SpecialTiles));
+            sequence.Append(boardView.DestroyTiles(boardSequence.MatchedPosition, boardSequence.SpecialTiles,
+                mergeTiles: boardSequence.PlayMatchEffects, playMatchEffects: boardSequence.PlayMatchEffects));
             sequence.Append(boardView.ReplaceTiles(boardSequence.SpecialTiles));
             sequence.AppendCallback(() =>
             {
@@ -35,6 +37,7 @@ namespace Gazeus.DesafioMatch3
 
             sequence.Append(boardView.MoveTiles(boardSequence.MovedTiles));
             sequence.Append(boardView.CreateTile(boardSequence.AddedTiles));
+            sequence.AppendCallback(boardView.SynchronizeTiles);
 
             index += 1;
             if (index < boardSequences.Count)

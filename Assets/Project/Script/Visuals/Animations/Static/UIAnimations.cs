@@ -3,6 +3,7 @@ using DG.Tweening;
 using System;
 using UnityEngine.UI;
 using Gazeus.DesafioMatch3.Systems;
+using Gazeus.DesafioMatch3.Models;
 
 namespace Gazeus.DesafioMatch3
 {
@@ -31,7 +32,7 @@ namespace Gazeus.DesafioMatch3
         {
             if (target == null)
                 return;
-                
+
             Vector3 originalScale = target.localScale;
             Vector3 targetScale = originalScale * Configs.ButtonClickScale;
 
